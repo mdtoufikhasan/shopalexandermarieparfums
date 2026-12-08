@@ -1,0 +1,792 @@
+{%- liquid
+  assign self_love_elixir_exists = false
+  assign mag_mile_elixir_exists = false
+  assign hamptons_elixir_exists = false
+  assign rich_behavior_elixir_exists = false
+  assign blue_flame_elixir_exists = false
+  assign hamptons_edp_exists = false
+  assign rich_sex_edp_exists = false
+  assign rich_behavior_edp_exists = false
+  assign madam_marie_edp_exists = false
+  assign last_night_miami_edp_exists = false
+  assign seven_am_edp_exists = false
+  assign kiss_me_midnight_edp_exists = false
+  assign sir_alexander_edp_exists = false
+  for p in collections['all'].products
+    if p.handle == 'alexander-marie-self-love-body-elixir' or p.title contains 'Self Love Body Elixir' or p.title contains 'Self Love — Women’s Body Elixir'
+      assign self_love_elixir_exists = true
+    endif
+    if p.handle == 'alexander-marie-magnificent-mile-body-elixir' or p.title contains 'Magnificent Mile Body Elixir'
+      assign mag_mile_elixir_exists = true
+    endif
+    if p.handle == 'alexander-marie-breakfast-in-the-hamptons-body-elixir' or p.title contains 'Breakfast In the Hamptons Body Elixir'
+      assign hamptons_elixir_exists = true
+    endif
+    if p.handle == 'alexander-marie-rich-behavior-body-elixir' or p.title contains 'Rich Behavior Body Elixir'
+      assign rich_behavior_elixir_exists = true
+    endif
+    if p.handle == 'alexander-marie-blue-flame-body-elixir' or p.title contains 'Blue Flame Body Elixir'
+      assign blue_flame_elixir_exists = true
+    endif
+    if p.handle == 'alexander-marie-breakfast-in-the-hamptons-unisex-eau-de-parfum' or p.title contains 'Breakfast in the Hamptons — Unisex Eau de Parfum'
+      assign hamptons_edp_exists = true
+    endif
+    if p.handle == 'alexander-marie-rich-sex-unisex-extrait-de-parfum' or p.title contains 'Rich Sex —'
+      assign rich_sex_edp_exists = true
+    endif
+    if p.handle == 'alexander-marie-rich-behavior-unisex-extrait-de-parfum' or p.title contains 'Rich Behavior —'
+      assign rich_behavior_edp_exists = true
+    endif
+    if p.handle == 'alexander-marie-madam-marie-extrait-de-parfum' or p.title contains 'Madam Marie —'
+      assign madam_marie_edp_exists = true
+    endif
+    if p.handle == 'alexander-marie-last-night-in-miami-unisex-extrait-de-parfum' or p.title contains 'Last Night in Miami'
+      assign last_night_miami_edp_exists = true
+    endif
+    if p.handle == 'alexander-marie-7am-womens-extrait-de-parfum' or p.title contains '7AM —'
+      assign seven_am_edp_exists = true
+    endif
+    if p.handle == 'alexander-marie-kiss-me-at-midnight-extrait-de-parfum' or p.title contains 'Kiss Me at Midnight'
+      assign kiss_me_midnight_edp_exists = true
+    endif
+    if p.handle == 'alexander-marie-sir-alexander-mens-extrait-de-parfum' or p.title contains 'Sir Alexander —'
+      assign sir_alexander_edp_exists = true
+    endif
+  endfor
+-%}
+
+{%- unless sir_alexander_edp_exists -%}
+  <li class="grid__item{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+    <div class="card-wrapper product-card-wrapper underline-links-hover">
+      <div
+        class="card card--{{ settings.card_style }} card--media{% if settings.card_style == 'card' %} color-{{ settings.card_color_scheme }} gradient{% endif %}"
+        style="--ratio-percent: 120%;"
+      >
+        <div
+          class="card__inner {% if settings.card_style == 'standard' %}color-{{ settings.card_color_scheme }} gradient{% endif %} ratio"
+          style="--ratio-percent: 120%;"
+        >
+          <div class="card__media">
+            <div class="media media--transparent media--hover-effect">
+              <img
+                src="{{ 'sir-alexander-mens-extrait-de-parfum.jpg' | asset_url }}"
+                alt="Alexander Marie Sir Alexander — Men’s Extrait de Parfum"
+                class="motion-reduce"
+                loading="lazy"
+                width="1000"
+                height="1200"
+              >
+            </div>
+          </div>
+          <div class="card__content">
+            <div class="card__information">
+              <h3 class="card__heading">
+                <a href="/collections/all?product=alexander-marie-sir-alexander-mens-extrait-de-parfum" class="full-unstyled-link">
+                  Alexander Marie Sir Alexander — Men’s Extrait de Parfum
+                </a>
+              </h3>
+            </div>
+          </div>
+        </div>
+        <div class="card__content">
+          <div class="card__information">
+            <h3 class="card__heading h5">
+              <a href="/collections/all?product=alexander-marie-sir-alexander-mens-extrait-de-parfum" class="full-unstyled-link">
+                Alexander Marie Sir Alexander — Men’s Extrait de Parfum
+              </a>
+            </h3>
+            <div class="card-information">
+              <div class="price">
+                <div class="price__container">
+                  <div class="price__regular">
+                    <span class="price-item price-item--regular">$35.00 USD</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </li>
+{%- endunless -%}
+
+{%- unless kiss_me_midnight_edp_exists -%}
+  <li class="grid__item{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+    <div class="card-wrapper product-card-wrapper underline-links-hover">
+      <div
+        class="card card--{{ settings.card_style }} card--media{% if settings.card_style == 'card' %} color-{{ settings.card_color_scheme }} gradient{% endif %}"
+        style="--ratio-percent: 120%;"
+      >
+        <div
+          class="card__inner {% if settings.card_style == 'standard' %}color-{{ settings.card_color_scheme }} gradient{% endif %} ratio"
+          style="--ratio-percent: 120%;"
+        >
+          <div class="card__media">
+            <div class="media media--transparent media--hover-effect">
+              <img
+                src="{{ 'kiss-me-at-midnight-extrait-de-parfum.jpg' | asset_url }}"
+                alt="Alexander Marie Kiss Me at Midnight — Extrait de Parfum"
+                class="motion-reduce"
+                loading="lazy"
+                width="1000"
+                height="1200"
+              >
+            </div>
+          </div>
+          <div class="card__content">
+            <div class="card__information">
+              <h3 class="card__heading">
+                <a href="/collections/all?product=alexander-marie-kiss-me-at-midnight-extrait-de-parfum" class="full-unstyled-link">
+                  Alexander Marie Kiss Me at Midnight — Extrait de Parfum
+                </a>
+              </h3>
+            </div>
+          </div>
+        </div>
+        <div class="card__content">
+          <div class="card__information">
+            <h3 class="card__heading h5">
+              <a href="/collections/all?product=alexander-marie-kiss-me-at-midnight-extrait-de-parfum" class="full-unstyled-link">
+                Alexander Marie Kiss Me at Midnight — Extrait de Parfum
+              </a>
+            </h3>
+            <div class="card-information">
+              <div class="price">
+                <div class="price__container">
+                  <div class="price__regular">
+                    <span class="price-item price-item--regular">$35.00 USD</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </li>
+{%- endunless -%}
+
+{%- unless seven_am_edp_exists -%}
+  <li class="grid__item{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+    <div class="card-wrapper product-card-wrapper underline-links-hover">
+      <div
+        class="card card--{{ settings.card_style }} card--media{% if settings.card_style == 'card' %} color-{{ settings.card_color_scheme }} gradient{% endif %}"
+        style="--ratio-percent: 120%;"
+      >
+        <div
+          class="card__inner {% if settings.card_style == 'standard' %}color-{{ settings.card_color_scheme }} gradient{% endif %} ratio"
+          style="--ratio-percent: 120%;"
+        >
+          <div class="card__media">
+            <div class="media media--transparent media--hover-effect">
+              <img
+                src="{{ '7am-womens-extrait-de-parfum.jpg' | asset_url }}"
+                alt="Alexander Marie 7AM — Women’s Extrait de Parfum"
+                class="motion-reduce"
+                loading="lazy"
+                width="1000"
+                height="1200"
+              >
+            </div>
+          </div>
+          <div class="card__content">
+            <div class="card__information">
+              <h3 class="card__heading">
+                <a href="/collections/all?product=alexander-marie-7am-womens-extrait-de-parfum" class="full-unstyled-link">
+                  Alexander Marie 7AM — Women’s Extrait de Parfum
+                </a>
+              </h3>
+            </div>
+          </div>
+        </div>
+        <div class="card__content">
+          <div class="card__information">
+            <h3 class="card__heading h5">
+              <a href="/collections/all?product=alexander-marie-7am-womens-extrait-de-parfum" class="full-unstyled-link">
+                Alexander Marie 7AM — Women’s Extrait de Parfum
+              </a>
+            </h3>
+            <div class="card-information">
+              <div class="price">
+                <div class="price__container">
+                  <div class="price__regular">
+                    <span class="price-item price-item--regular">$35.00 USD</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </li>
+{%- endunless -%}
+
+{%- unless last_night_miami_edp_exists -%}
+  <li class="grid__item{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+    <div class="card-wrapper product-card-wrapper underline-links-hover">
+      <div
+        class="card card--{{ settings.card_style }} card--media{% if settings.card_style == 'card' %} color-{{ settings.card_color_scheme }} gradient{% endif %}"
+        style="--ratio-percent: 120%;"
+      >
+        <div
+          class="card__inner {% if settings.card_style == 'standard' %}color-{{ settings.card_color_scheme }} gradient{% endif %} ratio"
+          style="--ratio-percent: 120%;"
+        >
+          <div class="card__media">
+            <div class="media media--transparent media--hover-effect">
+              <img
+                src="{{ 'last-night-in-miami-extrait-de-parfum.jpg' | asset_url }}"
+                alt="Alexander Marie Last Night in Miami — Unisex Extrait de Parfum"
+                class="motion-reduce"
+                loading="lazy"
+                width="1000"
+                height="1200"
+              >
+            </div>
+          </div>
+          <div class="card__content">
+            <div class="card__information">
+              <h3 class="card__heading">
+                <a href="/collections/all?product=alexander-marie-last-night-in-miami-unisex-extrait-de-parfum" class="full-unstyled-link">
+                  Alexander Marie Last Night in Miami — Unisex Extrait de Parfum
+                </a>
+              </h3>
+            </div>
+          </div>
+        </div>
+        <div class="card__content">
+          <div class="card__information">
+            <h3 class="card__heading h5">
+              <a href="/collections/all?product=alexander-marie-last-night-in-miami-unisex-extrait-de-parfum" class="full-unstyled-link">
+                Alexander Marie Last Night in Miami — Unisex Extrait de Parfum
+              </a>
+            </h3>
+            <div class="card-information">
+              <div class="price">
+                <div class="price__container">
+                  <div class="price__regular">
+                    <span class="price-item price-item--regular">$35.00 USD</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </li>
+{%- endunless -%}
+
+{%- unless madam_marie_edp_exists -%}
+  <li class="grid__item{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+    <div class="card-wrapper product-card-wrapper underline-links-hover">
+      <div
+        class="card card--{{ settings.card_style }} card--media{% if settings.card_style == 'card' %} color-{{ settings.card_color_scheme }} gradient{% endif %}"
+        style="--ratio-percent: 120%;"
+      >
+        <div
+          class="card__inner {% if settings.card_style == 'standard' %}color-{{ settings.card_color_scheme }} gradient{% endif %} ratio"
+          style="--ratio-percent: 120%;"
+        >
+          <div class="card__media">
+            <div class="media media--transparent media--hover-effect">
+              <img
+                src="{{ 'madam-marie-extrait-de-parfum.jpg' | asset_url }}"
+                alt="Alexander Marie Madam Marie — Women’s Extrait de Parfum"
+                class="motion-reduce"
+                loading="lazy"
+                width="1000"
+                height="1200"
+              >
+            </div>
+          </div>
+          <div class="card__content">
+            <div class="card__information">
+              <h3 class="card__heading">
+                <a href="/collections/all?product=alexander-marie-madam-marie-extrait-de-parfum" class="full-unstyled-link">
+                  Alexander Marie Madam Marie — Women’s Extrait de Parfum
+                </a>
+              </h3>
+            </div>
+          </div>
+        </div>
+        <div class="card__content">
+          <div class="card__information">
+            <h3 class="card__heading h5">
+              <a href="/collections/all?product=alexander-marie-madam-marie-extrait-de-parfum" class="full-unstyled-link">
+                Alexander Marie Madam Marie — Women’s Extrait de Parfum
+              </a>
+            </h3>
+            <div class="card-information">
+              <div class="price">
+                <div class="price__container">
+                  <div class="price__regular">
+                    <span class="price-item price-item--regular">$35.00 USD</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </li>
+{%- endunless -%}
+
+{%- unless rich_behavior_edp_exists -%}
+  <li class="grid__item{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+    <div class="card-wrapper product-card-wrapper underline-links-hover">
+      <div
+        class="card card--{{ settings.card_style }} card--media{% if settings.card_style == 'card' %} color-{{ settings.card_color_scheme }} gradient{% endif %}"
+        style="--ratio-percent: 120%;"
+      >
+        <div
+          class="card__inner {% if settings.card_style == 'standard' %}color-{{ settings.card_color_scheme }} gradient{% endif %} ratio"
+          style="--ratio-percent: 120%;"
+        >
+          <div class="card__media">
+            <div class="media media--transparent media--hover-effect">
+              <img
+                src="{{ 'rich-behavior-extrait-de-parfum.jpg' | asset_url }}"
+                alt="Alexander Marie Rich Behavior — Unisex Extrait de Parfum"
+                class="motion-reduce"
+                loading="lazy"
+                width="1000"
+                height="1200"
+              >
+            </div>
+          </div>
+          <div class="card__content">
+            <div class="card__information">
+              <h3 class="card__heading">
+                <a href="/collections/all?product=alexander-marie-rich-behavior-unisex-extrait-de-parfum" class="full-unstyled-link">
+                  Alexander Marie Rich Behavior — Unisex Extrait de Parfum
+                </a>
+              </h3>
+            </div>
+          </div>
+        </div>
+        <div class="card__content">
+          <div class="card__information">
+            <h3 class="card__heading h5">
+              <a href="/collections/all?product=alexander-marie-rich-behavior-unisex-extrait-de-parfum" class="full-unstyled-link">
+                Alexander Marie Rich Behavior — Unisex Extrait de Parfum
+              </a>
+            </h3>
+            <div class="card-information">
+              <div class="price">
+                <div class="price__container">
+                  <div class="price__regular">
+                    <span class="price-item price-item--regular">$35.00 USD</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </li>
+{%- endunless -%}
+
+{%- unless rich_sex_edp_exists -%}
+  <li class="grid__item{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+    <div class="card-wrapper product-card-wrapper underline-links-hover">
+      <div
+        class="card card--{{ settings.card_style }} card--media{% if settings.card_style == 'card' %} color-{{ settings.card_color_scheme }} gradient{% endif %}"
+        style="--ratio-percent: 120%;"
+      >
+        <div
+          class="card__inner {% if settings.card_style == 'standard' %}color-{{ settings.card_color_scheme }} gradient{% endif %} ratio"
+          style="--ratio-percent: 120%;"
+        >
+          <div class="card__media">
+            <div class="media media--transparent media--hover-effect">
+              <img
+                src="{{ 'rich-sex-extrait-de-parfum.jpg' | asset_url }}"
+                alt="Alexander Marie Rich Sex — Men’s Extrait de Parfum"
+                class="motion-reduce"
+                loading="lazy"
+                width="1000"
+                height="1200"
+              >
+            </div>
+          </div>
+          <div class="card__content">
+            <div class="card__information">
+              <h3 class="card__heading">
+                <a href="/collections/all?product=alexander-marie-rich-sex-unisex-extrait-de-parfum" class="full-unstyled-link">
+                  Alexander Marie Rich Sex — Men’s Extrait de Parfum
+                </a>
+              </h3>
+            </div>
+          </div>
+        </div>
+        <div class="card__content">
+          <div class="card__information">
+            <h3 class="card__heading h5">
+              <a href="/collections/all?product=alexander-marie-rich-sex-unisex-extrait-de-parfum" class="full-unstyled-link">
+                Alexander Marie Rich Sex — Men’s Extrait de Parfum
+              </a>
+            </h3>
+            <div class="card-information">
+              <div class="price">
+                <div class="price__container">
+                  <div class="price__regular">
+                    <span class="price-item price-item--regular">$35.00 USD</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </li>
+{%- endunless -%}
+
+{%- unless hamptons_edp_exists -%}
+  <li class="grid__item{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+    <div class="card-wrapper product-card-wrapper underline-links-hover">
+      <div
+        class="card card--{{ settings.card_style }} card--media{% if settings.card_style == 'card' %} color-{{ settings.card_color_scheme }} gradient{% endif %}"
+        style="--ratio-percent: 120%;"
+      >
+        <div
+          class="card__inner {% if settings.card_style == 'standard' %}color-{{ settings.card_color_scheme }} gradient{% endif %} ratio"
+          style="--ratio-percent: 120%;"
+        >
+          <div class="card__media">
+            <div class="media media--transparent media--hover-effect">
+              <img
+                src="{{ 'breakfast-in-the-hamptons-edp-1.jpg' | asset_url }}"
+                alt="Alexander Marie Breakfast in the Hamptons — Unisex Eau de Parfum"
+                class="motion-reduce"
+                loading="lazy"
+                width="1000"
+                height="1200"
+              >
+              <img
+                src="{{ 'breakfast-in-the-hamptons-edp-2.jpg' | asset_url }}"
+                alt="Alexander Marie Breakfast in the Hamptons — Unisex Eau de Parfum"
+                class="motion-reduce"
+                loading="lazy"
+                width="1000"
+                height="1200"
+              >
+            </div>
+          </div>
+          <div class="card__content">
+            <div class="card__information">
+              <h3 class="card__heading">
+                <a href="/collections/all?product=alexander-marie-breakfast-in-the-hamptons-unisex-eau-de-parfum" class="full-unstyled-link">
+                  Alexander Marie Breakfast in the Hamptons — Unisex Eau de Parfum
+                </a>
+              </h3>
+            </div>
+          </div>
+        </div>
+        <div class="card__content">
+          <div class="card__information">
+            <h3 class="card__heading h5">
+              <a href="/collections/all?product=alexander-marie-breakfast-in-the-hamptons-unisex-eau-de-parfum" class="full-unstyled-link">
+                Alexander Marie Breakfast in the Hamptons — Unisex Eau de Parfum
+              </a>
+            </h3>
+            <div class="card-information">
+              <div class="price">
+                <div class="price__container">
+                  <div class="price__regular">
+                    <span class="price-item price-item--regular">$35.00 USD</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </li>
+{%- endunless -%}
+
+{%- unless self_love_elixir_exists -%}
+  <li class="grid__item{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+    <div class="card-wrapper product-card-wrapper underline-links-hover">
+      <div
+        class="card card--{{ settings.card_style }} card--media{% if settings.card_style == 'card' %} color-{{ settings.card_color_scheme }} gradient{% endif %}"
+        style="--ratio-percent: 120%;"
+      >
+        <div
+          class="card__inner {% if settings.card_style == 'standard' %}color-{{ settings.card_color_scheme }} gradient{% endif %} ratio"
+          style="--ratio-percent: 120%;"
+        >
+          <div class="card__media">
+            <div class="media media--transparent media--hover-effect">
+              <img
+                src="{{ 'self-love-body-elixir.jpg' | asset_url }}"
+                alt="Alexander Marie Self Love Body Elixir"
+                class="motion-reduce"
+                loading="lazy"
+                width="1000"
+                height="1200"
+              >
+            </div>
+          </div>
+          <div class="card__content">
+            <div class="card__information">
+              <h3 class="card__heading">
+                <a href="/collections/all?product=alexander-marie-self-love-body-elixir" class="full-unstyled-link">
+                  Alexander Marie Self Love — Women’s Body Elixir
+                </a>
+              </h3>
+            </div>
+          </div>
+        </div>
+        <div class="card__content">
+          <div class="card__information">
+            <h3 class="card__heading h5">
+              <a href="/collections/all?product=alexander-marie-self-love-body-elixir" class="full-unstyled-link">
+                Alexander Marie Self Love — Women’s Body Elixir
+              </a>
+            </h3>
+            <div class="card-information">
+              <div class="price">
+                <div class="price__container">
+                  <div class="price__regular">
+                    <span class="price-item price-item--regular">$24.99 USD</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </li>
+{%- endunless -%}
+
+{%- unless mag_mile_elixir_exists -%}
+  <li class="grid__item{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+    <div class="card-wrapper product-card-wrapper underline-links-hover">
+      <div
+        class="card card--{{ settings.card_style }} card--media{% if settings.card_style == 'card' %} color-{{ settings.card_color_scheme }} gradient{% endif %}"
+        style="--ratio-percent: 120%;"
+      >
+        <div
+          class="card__inner {% if settings.card_style == 'standard' %}color-{{ settings.card_color_scheme }} gradient{% endif %} ratio"
+          style="--ratio-percent: 120%;"
+        >
+          <div class="card__media">
+            <div class="media media--transparent media--hover-effect">
+              <img
+                src="{{ 'magnificent-mile-body-elixir.jpg' | asset_url }}"
+                alt="Alexander Marie Magnificent Mile Body Elixir"
+                class="motion-reduce"
+                loading="lazy"
+                width="1000"
+                height="1200"
+              >
+            </div>
+          </div>
+          <div class="card__content">
+            <div class="card__information">
+              <h3 class="card__heading">
+                <a href="/collections/all?product=alexander-marie-magnificent-mile-body-elixir" class="full-unstyled-link">
+                  Alexander Marie Magnificent Mile Body Elixir
+                </a>
+              </h3>
+            </div>
+          </div>
+        </div>
+        <div class="card__content">
+          <div class="card__information">
+            <h3 class="card__heading h5">
+              <a href="/collections/all?product=alexander-marie-magnificent-mile-body-elixir" class="full-unstyled-link">
+                Alexander Marie Magnificent Mile Body Elixir
+              </a>
+            </h3>
+            <div class="card-information">
+              <div class="price">
+                <div class="price__container">
+                  <div class="price__regular">
+                    <span class="price-item price-item--regular">$24.99 USD</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </li>
+{%- endunless -%}
+
+{%- unless hamptons_elixir_exists -%}
+  <li class="grid__item{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+    <div class="card-wrapper product-card-wrapper underline-links-hover">
+      <div
+        class="card card--{{ settings.card_style }} card--media{% if settings.card_style == 'card' %} color-{{ settings.card_color_scheme }} gradient{% endif %}"
+        style="--ratio-percent: 120%;"
+      >
+        <div
+          class="card__inner {% if settings.card_style == 'standard' %}color-{{ settings.card_color_scheme }} gradient{% endif %} ratio"
+          style="--ratio-percent: 120%;"
+        >
+          <div class="card__media">
+            <div class="media media--transparent media--hover-effect">
+              <img
+                src="{{ 'breakfast-in-the-hamptons-body-elixir.jpg' | asset_url }}"
+                alt="Alexander Marie Breakfast In the Hamptons Body Elixir"
+                class="motion-reduce"
+                loading="lazy"
+                width="1000"
+                height="1200"
+              >
+            </div>
+          </div>
+          <div class="card__content">
+            <div class="card__information">
+              <h3 class="card__heading">
+                <a href="/collections/all?product=alexander-marie-breakfast-in-the-hamptons-body-elixir" class="full-unstyled-link">
+                  Alexander Marie Breakfast In the Hamptons Body Elixir
+                </a>
+              </h3>
+            </div>
+          </div>
+        </div>
+        <div class="card__content">
+          <div class="card__information">
+            <h3 class="card__heading h5">
+              <a href="/collections/all?product=alexander-marie-breakfast-in-the-hamptons-body-elixir" class="full-unstyled-link">
+                Alexander Marie Breakfast In the Hamptons Body Elixir
+              </a>
+            </h3>
+            <div class="card-information">
+              <div class="price">
+                <div class="price__container">
+                  <div class="price__regular">
+                    <span class="price-item price-item--regular">$24.99 USD</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </li>
+{%- endunless -%}
+
+{%- unless rich_behavior_elixir_exists -%}
+  <li class="grid__item{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+    <div class="card-wrapper product-card-wrapper underline-links-hover">
+      <div
+        class="card card--{{ settings.card_style }} card--media{% if settings.card_style == 'card' %} color-{{ settings.card_color_scheme }} gradient{% endif %}"
+        style="--ratio-percent: 120%;"
+      >
+        <div
+          class="card__inner {% if settings.card_style == 'standard' %}color-{{ settings.card_color_scheme }} gradient{% endif %} ratio"
+          style="--ratio-percent: 120%;"
+        >
+          <div class="card__media">
+            <div class="media media--transparent media--hover-effect">
+              <img
+                src="{{ 'rich-behavior-body-elixir.jpg' | asset_url }}"
+                alt="Alexander Marie Rich Behavior Body Elixir"
+                class="motion-reduce"
+                loading="lazy"
+                width="1000"
+                height="1200"
+              >
+            </div>
+          </div>
+          <div class="card__content">
+            <div class="card__information">
+              <h3 class="card__heading">
+                <a href="/collections/all?product=alexander-marie-rich-behavior-body-elixir" class="full-unstyled-link">
+                  Alexander Marie Rich Behavior Body Elixir
+                </a>
+              </h3>
+            </div>
+          </div>
+        </div>
+        <div class="card__content">
+          <div class="card__information">
+            <h3 class="card__heading h5">
+              <a href="/collections/all?product=alexander-marie-rich-behavior-body-elixir" class="full-unstyled-link">
+                Alexander Marie Rich Behavior Body Elixir
+              </a>
+            </h3>
+            <div class="card-information">
+              <div class="price">
+                <div class="price__container">
+                  <div class="price__regular">
+                    <span class="price-item price-item--regular">$24.99 USD</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </li>
+{%- endunless -%}
+
+{%- unless blue_flame_elixir_exists -%}
+<li class="grid__item{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+  <div class="card-wrapper product-card-wrapper underline-links-hover">
+    <div
+      class="card card--{{ settings.card_style }} card--media{% if settings.card_style == 'card' %} color-{{ settings.card_color_scheme }} gradient{% endif %}"
+      style="--ratio-percent: 120%;"
+    >
+      <div
+        class="card__inner {% if settings.card_style == 'standard' %}color-{{ settings.card_color_scheme }} gradient{% endif %} ratio"
+        style="--ratio-percent: 120%;"
+      >
+        <div class="card__media">
+          <div class="media media--transparent media--hover-effect">
+            <img
+              src="{{ 'blue-flame-body-elixir.jpg' | asset_url }}"
+              alt="Alexander Marie Blue Flame Body Elixir | 8 oz"
+              class="motion-reduce"
+              loading="lazy"
+              width="1000"
+              height="1200"
+            >
+          </div>
+        </div>
+        <div class="card__content">
+          <div class="card__information">
+            <h3 class="card__heading">
+              <a href="/collections/all?product=alexander-marie-blue-flame-body-elixir" class="full-unstyled-link">
+                Alexander Marie Blue Flame Body Elixir | 8 oz
+              </a>
+            </h3>
+          </div>
+        </div>
+      </div>
+      <div class="card__content">
+        <div class="card__information">
+          <h3 class="card__heading h5">
+            <a href="/collections/all?product=alexander-marie-blue-flame-body-elixir" class="full-unstyled-link">
+              Alexander Marie Blue Flame Body Elixir | 8 oz
+            </a>
+          </h3>
+          <div class="card-information">
+            <div class="price">
+              <div class="price__container">
+                <div class="price__regular">
+                  <span class="price-item price-item--regular">$24.99 USD</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</li>
+{%- endunless -%}

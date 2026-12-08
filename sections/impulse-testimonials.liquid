@@ -1,0 +1,401 @@
+{%- style -%}
+  .testimonials-{{ section.id }} {
+    background-color: {{ section.settings.color_background }};
+    color: {{ section.settings.color_text }};
+    padding: 75px 0;
+    overflow: hidden;
+    text-align: {{ section.settings.align_text }};
+  }
+
+  @media only screen and (max-width: 768px) {
+    .testimonials-{{ section.id }} {
+      padding: 40px 0;
+    }
+  }
+
+  .testimonials-{{ section.id }} .section-header {
+    margin-bottom: 30px;
+  }
+
+  .testimonials-{{ section.id }} .section-header h2 {
+    color: {{ section.settings.color_text }};
+    font-family: var(--font-heading-family);
+    font-size: 3.4rem;
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    margin: 0;
+  }
+
+  .impulse-carousel-viewport {
+    position: relative;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: grab;
+  }
+
+  .impulse-carousel-viewport:active {
+    cursor: grabbing;
+  }
+
+  .impulse-carousel-track {
+    display: flex;
+    align-items: center;
+    transition: transform 0.55s cubic-bezier(0.25, 0.8, 0.25, 1);
+    will-change: transform;
+  }
+
+  .testimonials-slide {
+    flex: 0 0 33.3333%;
+    width: 33.3333%;
+    padding: 40px 0 55px;
+    box-sizing: border-box;
+    cursor: pointer;
+  }
+
+  .testimonials-slider__text {
+    margin: 0;
+    padding: 30px;
+    background-color: #000000;
+    color: #ffd700;
+    transform: scale(0.95);
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+    text-align: center;
+  }
+
+  .testimonials-slide.is-selected .testimonials-slider__text {
+    transform: scale(1.1);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+    position: relative;
+    z-index: 10;
+  }
+
+  @media only screen and (max-width: 768px) {
+    .testimonials-slide {
+      flex: 0 0 86%;
+      width: 86%;
+      padding: 25px 0 40px;
+    }
+
+    .testimonials-slider__text {
+      padding: 25px 18px;
+      transform: scale(0.9);
+    }
+
+    .testimonials-slide.is-selected .testimonials-slider__text {
+      transform: scale(1);
+    }
+  }
+
+  .testimonials-slider__text .rte-setting {
+    font-size: 1.55rem;
+    line-height: 1.6;
+    color: #ffd700;
+    margin-bottom: 14px;
+  }
+
+  .testimonials-slider__text .rte-setting p {
+    margin: 0 0 8px;
+    color: #ffd700;
+  }
+
+  .testimonials-slider__text cite {
+    display: block;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 1.65rem;
+    color: #ffd700;
+    margin-top: 10px;
+  }
+
+  .testimonials__info {
+    font-size: 1.45rem;
+    color: #ffd700;
+    margin-top: 2px;
+  }
+
+  .impulse-carousel-dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    list-style: none;
+    padding: 0;
+    margin: 4px 0 0;
+  }
+
+  .impulse-carousel-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background-color: rgba(28, 29, 29, 0.25);
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+  }
+
+  .impulse-carousel-dot.is-selected {
+    background-color: {{ section.settings.color_text }};
+    transform: scale(1.15);
+  }
+{%- endstyle -%}
+
+<div
+  class="testimonials-section testimonials-{{ section.id }}"
+  data-section-id="{{ section.id }}"
+>
+  {%- if section.settings.title != blank -%}
+    <div class="page-width">
+      <div class="section-header">
+        <h2>{{ section.settings.title | escape }}</h2>
+      </div>
+    </div>
+  {%- endif -%}
+
+  {%- if section.blocks.size > 0 -%}
+    <div class="impulse-carousel-viewport" id="TestimonialsCarousel-{{ section.id }}">
+      <div class="impulse-carousel-track">
+        {%- comment -%}
+          Render 3 sets of blocks (clones before + main + clones after) for seamless infinite wrapAround center carousel
+        {%- endcomment -%}
+        {%- for set_idx in (1..3) -%}
+          {%- for block in section.blocks -%}
+            <div
+              class="testimonials-slide"
+              data-logical-index="{{ forloop.index0 }}"
+              data-set="{{ set_idx }}"
+              {% if set_idx == 2 %}{{ block.shopify_attributes }}{% endif %}
+            >
+              <blockquote class="testimonials-slider__text">
+                {%- if block.settings.icon == '5-stars' -%}
+                  <span class="testimonial-stars">★★★★★</span>
+                {%- endif -%}
+
+                {%- if block.settings.testimonial != blank -%}
+                  <div class="rte-setting text-spacing">{{ block.settings.testimonial }}</div>
+                {%- endif -%}
+
+                {%- if block.settings.author != blank -%}
+                  <cite>{{ block.settings.author | escape }}</cite>
+                {%- endif -%}
+                {%- if block.settings.author_info != blank -%}
+                  <div class="testimonials__info">{{ block.settings.author_info | escape }}</div>
+                {%- endif -%}
+              </blockquote>
+            </div>
+          {%- endfor -%}
+        {%- endfor -%}
+      </div>
+
+      <ul class="impulse-carousel-dots" role="tablist">
+        {%- for block in section.blocks -%}
+          <li>
+            <button
+              type="button"
+              class="impulse-carousel-dot{% if forloop.first %} is-selected{% endif %}"
+              data-dot-index="{{ forloop.index0 }}"
+              aria-label="Slide {{ forloop.index }}"
+            ></button>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+
+    <script>
+      (function() {
+        var root = document.getElementById('TestimonialsCarousel-{{ section.id }}');
+        if (!root) return;
+        var track = root.querySelector('.impulse-carousel-track');
+        var slides = Array.prototype.slice.call(track.querySelectorAll('.testimonials-slide'));
+        var dots = Array.prototype.slice.call(root.querySelectorAll('.impulse-carousel-dot'));
+        var totalLogical = {{ section.blocks.size }};
+        if (totalLogical === 0) return;
+
+        // Start on the first slide of the middle set (set 2)
+        var currentPhysical = totalLogical;
+        var isTransitioning = false;
+
+        function updateCarousel(animate) {
+          if (!slides[currentPhysical]) return;
+          track.style.transition = animate ? 'transform 0.55s cubic-bezier(0.25, 0.8, 0.25, 1)' : 'none';
+
+          var viewportWidth = root.clientWidth;
+          var slideWidth = slides[0].getBoundingClientRect().width || (viewportWidth / 3);
+          var centerOffset = (viewportWidth - slideWidth) / 2;
+          var translateX = centerOffset - (currentPhysical * slideWidth);
+          track.style.transform = 'translate3d(' + translateX + 'px, 0, 0)';
+
+          var logicalIndex = ((currentPhysical % totalLogical) + totalLogical) % totalLogical;
+          slides.forEach(function(slide, idx) {
+            if (idx === currentPhysical) {
+              slide.classList.add('is-selected');
+            } else {
+              slide.classList.remove('is-selected');
+            }
+          });
+
+          dots.forEach(function(dot, idx) {
+            if (idx === logicalIndex) {
+              dot.classList.add('is-selected');
+            } else {
+              dot.classList.remove('is-selected');
+            }
+          });
+        }
+
+        function goToPhysical(targetIndex) {
+          if (isTransitioning) return;
+          isTransitioning = true;
+          currentPhysical = targetIndex;
+          updateCarousel(true);
+        }
+
+        track.addEventListener('transitionend', function(e) {
+          if (e.target !== track) return;
+          isTransitioning = false;
+          if (currentPhysical < totalLogical) {
+            currentPhysical += totalLogical;
+            updateCarousel(false);
+          } else if (currentPhysical >= totalLogical * 2) {
+            currentPhysical -= totalLogical;
+            updateCarousel(false);
+          }
+        });
+
+        slides.forEach(function(slide, idx) {
+          slide.addEventListener('click', function() {
+            if (idx !== currentPhysical) {
+              goToPhysical(idx);
+            }
+          });
+        });
+
+        dots.forEach(function(dot) {
+          dot.addEventListener('click', function() {
+            var targetLogical = parseInt(dot.getAttribute('data-dot-index'), 10);
+            isTransitioning = false;
+            goToPhysical(totalLogical + targetLogical);
+          });
+        });
+
+        // Touch / Pointer drag support
+        var startX = 0;
+        var isDragging = false;
+        root.addEventListener('pointerdown', function(e) {
+          if (e.target.closest('.impulse-carousel-dot')) return;
+          startX = e.clientX;
+          isDragging = true;
+        });
+
+        window.addEventListener('pointerup', function(e) {
+          if (!isDragging) return;
+          isDragging = false;
+          var diff = e.clientX - startX;
+          if (Math.abs(diff) > 40) {
+            isTransitioning = false;
+            if (diff < 0) {
+              goToPhysical(currentPhysical + 1);
+            } else {
+              goToPhysical(currentPhysical - 1);
+            }
+          }
+        });
+
+        window.addEventListener('resize', function() {
+          updateCarousel(false);
+        });
+
+        updateCarousel(false);
+        setTimeout(function() { updateCarousel(false); }, 150);
+      })();
+    </script>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Testimonials",
+  "max_blocks": 9,
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Testimonials"
+    },
+    {
+      "type": "select",
+      "id": "align_text",
+      "label": "Text alignment",
+      "default": "center",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Centered" },
+        { "value": "right", "label": "Right" }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "round_images",
+      "label": "Circular images",
+      "default": false
+    },
+    {
+      "type": "color",
+      "id": "color_background",
+      "label": "Background",
+      "default": "#f9f9f9"
+    },
+    {
+      "type": "color",
+      "id": "color_text",
+      "label": "Text",
+      "default": "#1c1d1d"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "default": "none",
+          "options": [
+            { "value": "none", "label": "None" },
+            { "value": "quote", "label": "Quote" },
+            { "value": "5-stars", "label": "5 stars" }
+          ]
+        },
+        {
+          "type": "richtext",
+          "id": "testimonial",
+          "label": "Text"
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Author"
+        },
+        {
+          "type": "text",
+          "id": "author_info",
+          "label": "Author info"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Testimonials"
+    }
+  ]
+}
+{% endschema %}

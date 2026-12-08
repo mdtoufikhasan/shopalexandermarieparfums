@@ -1,0 +1,227 @@
+{%- style -%}
+  .impulse-bg-media--{{ section.id }} {
+    position: relative;
+    min-height: {{ section.settings.height }}px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background-color: #0f0f0f;
+  }
+
+  .impulse-bg-media--{{ section.id }} .impulse-bg-media__image-wrap {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  .impulse-bg-media--{{ section.id }} .impulse-bg-media__image-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .impulse-bg-media__inner {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: var(--page-width);
+    margin: 0 auto;
+    padding: 40px 20px;
+    display: flex;
+  }
+
+  .impulse-bg-media__inner--left {
+    justify-content: flex-start;
+  }
+
+  .impulse-bg-media__inner--right {
+    justify-content: flex-end;
+  }
+
+  .impulse-bg-media__card {
+    background-color: #000000;
+    color: #ffd700;
+    padding: 36px 40px;
+    max-width: 420px;
+    text-align: center;
+  }
+
+  .impulse-bg-media__card--framed {
+    border: 2px solid #ffd700;
+    outline: 8px solid #000000;
+  }
+
+  .impulse-bg-media__subtitle {
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    margin: 0 0 10px;
+    color: #ffd700;
+  }
+
+  .impulse-bg-media__title {
+    font-family: var(--font-heading-family);
+    font-size: 2.8rem;
+    line-height: 1.15;
+    text-transform: uppercase;
+    margin: 0 0 14px;
+    color: #ffd700;
+  }
+
+  .impulse-bg-media__text {
+    font-size: 1.55rem;
+    line-height: 1.6;
+    color: #ffd700;
+  }
+
+  .impulse-bg-media__text p {
+    margin: 0;
+  }
+
+  .impulse-bg-media__btn {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 11px 24px;
+    background: #111111;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font-size: 1.25rem;
+    text-decoration: none;
+    border: 1px solid #ffd700;
+  }
+{%- endstyle -%}
+
+<div class="impulse-bg-media impulse-bg-media--{{ section.id }}">
+  <div class="impulse-bg-media__image-wrap">
+    {%- if section.settings.image != blank -%}
+      {{
+        section.settings.image
+        | image_url: width: 2000
+        | image_tag:
+          loading: 'lazy',
+          widths: '540, 720, 1080, 1500, 2000',
+          style: 'object-position: ' | append: section.settings.focal_point
+      }}
+    {%- else -%}
+      {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+    {%- endif -%}
+  </div>
+
+  {%- if section.settings.subtitle != blank or section.settings.title != blank or section.settings.text != blank -%}
+    <div class="impulse-bg-media__inner impulse-bg-media__inner--{{ section.settings.layout }}">
+      <div class="impulse-bg-media__card{% if section.settings.framed %} impulse-bg-media__card--framed{% endif %}">
+        {%- if section.settings.subtitle != blank -%}
+          <p class="impulse-bg-media__subtitle">{{ section.settings.subtitle | escape }}</p>
+        {%- endif -%}
+        {%- if section.settings.title != blank -%}
+          <h2 class="impulse-bg-media__title">{{ section.settings.title | escape }}</h2>
+        {%- endif -%}
+        {%- if section.settings.text != blank -%}
+          <div class="impulse-bg-media__text rte">{{ section.settings.text }}</div>
+        {%- endif -%}
+        {%- if section.settings.button_label != blank and section.settings.button_link != blank -%}
+          <a href="{{ section.settings.button_link }}" class="impulse-bg-media__btn">
+            {{ section.settings.button_label | escape }}
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Large image with text box",
+  "settings": [
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subheading"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Your perfect scent is waiting."
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Rediscover luxury with Alexander Marie and make every moment unforgettable.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "select",
+      "id": "focal_point",
+      "label": "Image focal point",
+      "default": "80% 0",
+      "options": [
+        { "value": "20% 0", "label": "Top left" },
+        { "value": "top", "label": "Top" },
+        { "value": "80% 0", "label": "Top right" },
+        { "value": "20% 50%", "label": "Left" },
+        { "value": "center", "label": "Middle" },
+        { "value": "80% 50%", "label": "Right" },
+        { "value": "20% 100%", "label": "Bottom left" },
+        { "value": "bottom", "label": "Bottom" },
+        { "value": "80% 100%", "label": "Bottom right" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "default": "left",
+      "options": [
+        { "value": "left", "label": "Text on left" },
+        { "value": "right", "label": "Text on right" }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "height",
+      "label": "Section height",
+      "default": 450,
+      "min": 450,
+      "max": 750,
+      "step": 100,
+      "unit": "px"
+    },
+    {
+      "type": "checkbox",
+      "id": "framed",
+      "label": "Add frame",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "parallax",
+      "label": "Enable parallax",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Large image with text box"
+    }
+  ]
+}
+{% endschema %}
+

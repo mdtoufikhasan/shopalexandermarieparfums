@@ -1,0 +1,1380 @@
+{{ 'template-collection.css' | asset_url | stylesheet_tag }}
+{{ 'component-card.css' | asset_url | stylesheet_tag }}
+{{ 'component-price.css' | asset_url | stylesheet_tag }}
+
+{% if section.settings.image_shape == 'blob' %}
+  {{ 'mask-blobs.css' | asset_url | stylesheet_tag }}
+{%- endif -%}
+
+{%- unless section.settings.quick_add == 'none' -%}
+  {{ 'quick-add.css' | asset_url | stylesheet_tag }}
+{%- endunless -%}
+
+{%- if section.settings.quick_add == 'standard' -%}
+  <script src="{{ 'quick-add.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+{%- if section.settings.quick_add == 'bulk' -%}
+  <script src="{{ 'quick-add-bulk.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'quantity-popover.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'price-per-item.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'quick-order-list.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  .impulse-elixir-detail-view {
+    display: none;
+    padding: 44px 0;
+  }
+
+  .impulse-elixir-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: start;
+  }
+
+  @media screen and (max-width: 749px) {
+    .impulse-elixir-grid {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+  }
+
+  .impulse-elixir-media img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+  }
+
+  .impulse-elixir-info {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    text-align: left;
+    color: #ffd700;
+  }
+
+  .impulse-elixir-title {
+    font-family: var(--font-heading-family);
+    font-size: clamp(2.6rem, 3.2vw, 3.8rem);
+    line-height: 1.2;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #ffd700;
+    margin: 0;
+  }
+
+  .impulse-elixir-price {
+    font-family: var(--font-body-family);
+    font-size: 1.8rem;
+    color: #ffd700;
+    margin: 0;
+  }
+
+  .impulse-elixir-description {
+    font-family: var(--font-body-family);
+    font-size: 1.5rem;
+    line-height: 1.7;
+    color: #ffd700;
+  }
+
+  .impulse-elixir-description p {
+    margin: 0 0 14px;
+  }
+
+  .impulse-elixir-btn {
+    width: 100%;
+    padding: 15px 24px;
+    border: 1px solid #ffd700;
+    background-color: transparent;
+    color: #ffd700;
+    font-family: var(--font-body-family);
+    font-size: 1.3rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.55;
+    cursor: not-allowed;
+    pointer-events: none;
+    margin-top: 6px;
+  }
+{%- endstyle -%}
+
+<div id="ImpulseElixirProductView" class="impulse-elixir-detail-view page-width">
+  <div class="impulse-elixir-grid">
+    <div class="impulse-elixir-media">
+      <img
+        src="{{ 'self-love-body-elixir.jpg' | asset_url }}"
+        alt="Alexander Marie Self Love Body Elixir"
+        loading="eager"
+        width="1000"
+        height="1200"
+      >
+    </div>
+    <div class="impulse-elixir-info">
+      <p style="margin:0; font-size: 1.2rem; letter-spacing: 0.15em; text-transform: uppercase;">ALEXANDER MARIE</p>
+      <h1 class="impulse-elixir-title">Alexander Marie Self Love — Women’s Body Elixir</h1>
+      <p class="impulse-elixir-price">$24.99 USD</p>
+      <button type="button" class="impulse-elixir-btn" disabled>ADD TO CART</button>
+      <div class="impulse-elixir-description rte">
+        <p>Make everyday care feel like a private moment of luxury. Self Love Body Elixir melts into skin with a rich blend of unrefined shea butter, mango butter, and cocoa butter, complemented by jojoba and grapeseed oils. Arrowroot powder gives the formula a soft, smooth finish, while sunflower-derived vitamin E completes this coconut-free blend.</p>
+        <p>Massage onto skin whenever you want a nourishing touch and a little reminder to care for yourself.</p>
+        <p><strong>Ingredients — Coconut-Free Formula:</strong><br>Unrefined shea butter, mango butter, cocoa butter, jojoba oil, grapeseed oil, arrowroot powder, sunflower-derived vitamin E.</p>
+      </div>
+      <div style="margin-top: 8px;">
+        <a href="javascript:void(0)" onclick="navigator.clipboard && navigator.clipboard.writeText(window.location.href);" class="share-button__button" style="color: #ffd700; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; font-size: 1.3rem;">
+          <span class="svg-wrapper">{{- 'icon-share.svg' | inline_asset_content -}}</span> Share
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="ImpulseMagMileElixirProductView" class="impulse-elixir-detail-view page-width">
+  <div class="impulse-elixir-grid">
+    <div class="impulse-elixir-media">
+      <img
+        src="{{ 'magnificent-mile-body-elixir.jpg' | asset_url }}"
+        alt="Alexander Marie Magnificent Mile Body Elixir"
+        loading="eager"
+        width="1000"
+        height="1200"
+      >
+    </div>
+    <div class="impulse-elixir-info">
+      <p style="margin:0; font-size: 1.2rem; letter-spacing: 0.15em; text-transform: uppercase;">ALEXANDER MARIE</p>
+      <h1 class="impulse-elixir-title">Alexander Marie Magnificent Mile Body Elixir</h1>
+      <p class="impulse-elixir-price">$24.99 USD</p>
+      <button type="button" class="impulse-elixir-btn" disabled>ADD TO CART</button>
+      <div class="impulse-elixir-description rte">
+        <p>Bring a touch of everyday luxury to your skin with Magnificent Mile Body Elixir. This rich, velvety blend of unrefined shea butter, mango butter, and cocoa butter melts in with jojoba and grapeseed oils, leaving skin feeling soft and pampered. Arrowroot powder gives it a smooth finish, while sunflower-derived vitamin E completes this coconut-free formula.</p>
+        <p>Massage onto skin as part of your daily ritual and let the refined Magnificent Mile fragrance make the moment feel unmistakably yours.</p>
+        <p><strong>Ingredients — Coconut-Free Formula:</strong><br>Unrefined shea butter, mango butter, cocoa butter, jojoba oil, grapeseed oil, arrowroot powder, sunflower-derived vitamin E.</p>
+      </div>
+      <div style="margin-top: 8px;">
+        <a href="javascript:void(0)" onclick="navigator.clipboard && navigator.clipboard.writeText(window.location.href);" class="share-button__button" style="color: #ffd700; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; font-size: 1.3rem;">
+          <span class="svg-wrapper">{{- 'icon-share.svg' | inline_asset_content -}}</span> Share
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="ImpulseHamptonsElixirProductView" class="impulse-elixir-detail-view page-width">
+  <div class="impulse-elixir-grid">
+    <div class="impulse-elixir-media">
+      <img
+        src="{{ 'breakfast-in-the-hamptons-body-elixir.jpg' | asset_url }}"
+        alt="Alexander Marie Breakfast In the Hamptons Body Elixir"
+        loading="eager"
+        width="1000"
+        height="1200"
+      >
+    </div>
+    <div class="impulse-elixir-info">
+      <p style="margin:0; font-size: 1.2rem; letter-spacing: 0.15em; text-transform: uppercase;">ALEXANDER MARIE</p>
+      <h1 class="impulse-elixir-title">Alexander Marie Breakfast In the Hamptons Body Elixir</h1>
+      <p class="impulse-elixir-price">$24.99 USD</p>
+      <button type="button" class="impulse-elixir-btn" disabled>ADD TO CART</button>
+      <div class="impulse-elixir-description rte">
+        <p>Bring a little Hamptons-inspired ease to your daily ritual. Breakfast In the Hamptons Body Elixir melts into skin with a rich blend of unrefined shea butter, mango butter, and cocoa butter, complemented by jojoba and grapeseed oils. Arrowroot powder gives the formula a smooth finish, while sunflower-derived vitamin E completes this coconut-free blend.</p>
+        <p>Massage onto skin for a nourishing moment of self-care, wrapped in the refined fragrance of Breakfast In the Hamptons.</p>
+        <p><strong>Ingredients — Coconut-Free Formula:</strong><br>Unrefined shea butter, mango butter, cocoa butter, jojoba oil, grapeseed oil, arrowroot powder, sunflower-derived vitamin E.</p>
+      </div>
+      <div style="margin-top: 8px;">
+        <a href="javascript:void(0)" onclick="navigator.clipboard && navigator.clipboard.writeText(window.location.href);" class="share-button__button" style="color: #ffd700; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; font-size: 1.3rem;">
+          <span class="svg-wrapper">{{- 'icon-share.svg' | inline_asset_content -}}</span> Share
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="ImpulseRichBehaviorElixirProductView" class="impulse-elixir-detail-view page-width">
+  <div class="impulse-elixir-grid">
+    <div class="impulse-elixir-media">
+      <img
+        src="{{ 'rich-behavior-body-elixir.jpg' | asset_url }}"
+        alt="Alexander Marie Rich Behavior Body Elixir"
+        loading="eager"
+        width="1000"
+        height="1200"
+      >
+    </div>
+    <div class="impulse-elixir-info">
+      <p style="margin:0; font-size: 1.2rem; letter-spacing: 0.15em; text-transform: uppercase;">ALEXANDER MARIE</p>
+      <h1 class="impulse-elixir-title">Alexander Marie Rich Behavior Body Elixir</h1>
+      <p class="impulse-elixir-price">$24.99 USD</p>
+      <button type="button" class="impulse-elixir-btn" disabled>ADD TO CART</button>
+      <div class="impulse-elixir-description rte">
+        <p>Make your daily skin ritual feel like an indulgence in confidence and refinement. Rich Behavior Body Elixir melts into skin with a luxurious blend of unrefined shea butter, mango butter, and cocoa butter, complemented by jojoba and grapeseed oils. Arrowroot powder gives the formula a smooth finish, while sunflower-derived vitamin E completes this coconut-free blend.</p>
+        <p>Massage onto skin for a soft, pampered feel and let the bold, polished character of Rich Behavior accompany your moment of self-care.</p>
+        <p><strong>Ingredients — Coconut-Free Formula:</strong><br>Unrefined shea butter, mango butter, cocoa butter, jojoba oil, grapeseed oil, arrowroot powder, sunflower-derived vitamin E.</p>
+      </div>
+      <div style="margin-top: 8px;">
+        <a href="javascript:void(0)" onclick="navigator.clipboard && navigator.clipboard.writeText(window.location.href);" class="share-button__button" style="color: #ffd700; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; font-size: 1.3rem;">
+          <span class="svg-wrapper">{{- 'icon-share.svg' | inline_asset_content -}}</span> Share
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="ImpulseHamptonsEdpProductView" class="impulse-elixir-detail-view page-width">
+  <div class="impulse-elixir-grid">
+    <div class="impulse-elixir-media" style="display: flex; gap: 14px; align-items: flex-start;">
+      <div style="flex: 1 1 auto;">
+        <img
+          id="HamptonsEdpMainImg"
+          src="{{ 'breakfast-in-the-hamptons-edp-1.jpg' | asset_url }}"
+          alt="Alexander Marie Breakfast in the Hamptons — Unisex Eau de Parfum"
+          loading="eager"
+          width="1000"
+          height="1200"
+        >
+      </div>
+      <div style="width: 74px; flex: 0 0 74px; display: flex; flex-direction: column; gap: 10px;">
+        <button
+          type="button"
+          onclick="document.getElementById('HamptonsEdpMainImg').src=this.querySelector('img').src; this.style.borderColor='#ffd700'; this.nextElementSibling.style.borderColor='transparent';"
+          style="padding: 0; border: 2px solid #ffd700; background: none; cursor: pointer;"
+        >
+          <img src="{{ 'breakfast-in-the-hamptons-edp-1.jpg' | asset_url }}" alt="Thumbnail 1" style="width: 100%; height: auto; display: block;">
+        </button>
+        <button
+          type="button"
+          onclick="document.getElementById('HamptonsEdpMainImg').src=this.querySelector('img').src; this.style.borderColor='#ffd700'; this.previousElementSibling.style.borderColor='transparent';"
+          style="padding: 0; border: 2px solid transparent; background: none; cursor: pointer;"
+        >
+          <img src="{{ 'breakfast-in-the-hamptons-edp-2.jpg' | asset_url }}" alt="Thumbnail 2" style="width: 100%; height: auto; display: block;">
+        </button>
+      </div>
+    </div>
+    <div class="impulse-elixir-info">
+      {%- assign ref_perfume = all_products['magnificent-mile-extrait-de-parfum'] -%}
+      <p style="margin:0; font-size: 1.2rem; letter-spacing: 0.15em; text-transform: uppercase;">ALEXANDER MARIE</p>
+      <h1 class="impulse-elixir-title">Alexander Marie Breakfast in the Hamptons — Unisex Eau de Parfum</h1>
+      <p id="HamptonsEdpPrice" class="impulse-elixir-price">$35.00 USD</p>
+      {%- if ref_perfume != blank -%}
+        <div style="font-size: 1.3rem;">
+          {%- form 'product', ref_perfume, id: 'hamptons-edp-installment', class: 'installment caption-large' -%}
+            <input type="hidden" name="id" id="HamptonsEdpInstallmentVariantId" value="53141632778550">
+            {{ form | payment_terms }}
+          {%- endform -%}
+        </div>
+      {%- endif -%}
+      <div>
+        <p style="margin: 0 0 8px; font-size: 1.3rem;">Size</p>
+        <div style="display: flex; gap: 10px;">
+          <button
+            type="button"
+            style="padding: 8px 20px; border: 1px solid #ffd700; background: #ffd700; color: #000000; font-family: var(--font-body-family); font-size: 1.3rem; cursor: pointer;"
+          >
+            15 ml
+          </button>
+        </div>
+      </div>
+      <div>
+        <p style="margin: 0 0 8px; font-size: 1.3rem;">Quantity</p>
+        <div class="quantity" style="width: 142px; border: 1px solid rgba(255, 215, 0, 0.55); display: flex; align-items: center;">
+          <button type="button" class="quantity__button" onclick="var q=document.getElementById('HamptonsEdpQty'); if(parseInt(q.value)>1) q.value=parseInt(q.value)-1;" style="width: 45px; height: 45px; background: transparent; border: none; color: #ffd700; cursor: pointer; font-size: 1.8rem;">−</button>
+          <input type="number" id="HamptonsEdpQty" name="quantity" value="1" min="1" form="hamptons-edp-buy-form" style="width: 52px; text-align: center; background: transparent; border: none; color: #ffd700; font-family: var(--font-body-family); font-size: 1.4rem;">
+          <button type="button" class="quantity__button" onclick="var q=document.getElementById('HamptonsEdpQty'); q.value=parseInt(q.value)+1;" style="width: 45px; height: 45px; background: transparent; border: none; color: #ffd700; cursor: pointer; font-size: 1.8rem;">+</button>
+        </div>
+      </div>
+      {%- if ref_perfume != blank -%}
+        {%- form 'product', ref_perfume, id: 'hamptons-edp-buy-form', class: 'form' -%}
+          <input type="hidden" name="id" id="HamptonsEdpVariantId" value="53141632778550">
+          <input type="hidden" name="properties[Fragrance]" value="Breakfast in the Hamptons — Unisex Eau de Parfum">
+          <div class="product-form__buttons" style="display: flex; flex-direction: column; gap: 10px;">
+            <button type="submit" name="add" class="product-form__submit button button--full-width button--secondary" style="cursor: pointer;">
+              <span>ADD TO CART</span>
+            </button>
+            {{ form | payment_button }}
+          </div>
+        {%- endform -%}
+      {%- else -%}
+        <form method="post" action="/cart/add" id="hamptons-edp-buy-form">
+          <input type="hidden" name="id" id="HamptonsEdpVariantId" value="53141632778550">
+          <input type="hidden" name="properties[Fragrance]" value="Breakfast in the Hamptons — Unisex Eau de Parfum">
+          <button type="submit" name="add" class="product-form__submit button button--full-width button--secondary" style="cursor: pointer;">
+            <span>ADD TO CART</span>
+          </button>
+        </form>
+      {%- endif -%}
+      <div class="impulse-elixir-description rte">
+        <p>Set the mood for a slow, sunlit morning by the coast. Breakfast in the Hamptons opens with crisp green apple and the sweet, creamy warmth of nougat and hazelnut. Plum, cinnamon, and Bulgarian rose bring a soft, inviting heart, while bourbon vanilla, amber, oak, and sandalwood leave a smooth, cozy finish. A polished gourmand fragrance made to be enjoyed by anyone.</p>
+        <p><strong>Fragrance Notes</strong></p>
+        <p>* Top: Green apple, nougat, hazelnut<br>* Middle: Plum, cinnamon, Bulgarian rose<br>* Base: Bourbon vanilla, amber, oak, sandalwood</p>
+      </div>
+      <div style="margin-top: 8px;">
+        <a href="javascript:void(0)" onclick="navigator.clipboard && navigator.clipboard.writeText(window.location.href);" class="share-button__button" style="color: #ffd700; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; font-size: 1.3rem;">
+          <span class="svg-wrapper">{{- 'icon-share.svg' | inline_asset_content -}}</span> Share
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="ImpulseRichSexEdpProductView" class="impulse-elixir-detail-view page-width">
+  <div class="impulse-elixir-grid">
+    <div class="impulse-elixir-media">
+      <img
+        src="{{ 'rich-sex-extrait-de-parfum.jpg' | asset_url }}"
+        alt="Alexander Marie Rich Sex — Unisex Extrait de Parfum"
+        loading="eager"
+        width="1000"
+        height="1200"
+      >
+    </div>
+    <div class="impulse-elixir-info">
+      <p style="margin:0; font-size: 1.2rem; letter-spacing: 0.15em; text-transform: uppercase;">ALEXANDER MARIE</p>
+      <h1 class="impulse-elixir-title">Alexander Marie Rich Sex — Men’s Extrait de Parfum</h1>
+      <p id="RichSexEdpPrice" class="impulse-elixir-price">$35.00 USD</p>
+      {%- if ref_perfume != blank -%}
+        <div style="font-size: 1.3rem;">
+          {%- form 'product', ref_perfume, id: 'rich-sex-edp-installment', class: 'installment caption-large' -%}
+            <input type="hidden" name="id" value="53141632778550">
+            {{ form | payment_terms }}
+          {%- endform -%}
+        </div>
+      {%- endif -%}
+      <div>
+        <p style="margin: 0 0 8px; font-size: 1.3rem;">Size</p>
+        <div style="display: flex; gap: 10px;">
+          <button
+            type="button"
+            style="padding: 8px 20px; border: 1px solid #ffd700; background: #ffd700; color: #000000; font-family: var(--font-body-family); font-size: 1.3rem; cursor: pointer;"
+          >
+            15 ml
+          </button>
+        </div>
+      </div>
+      <div>
+        <p style="margin: 0 0 8px; font-size: 1.3rem;">Quantity</p>
+        <div class="quantity" style="width: 142px; border: 1px solid rgba(255, 215, 0, 0.55); display: flex; align-items: center;">
+          <button type="button" class="quantity__button" onclick="var q=document.getElementById('RichSexEdpQty'); if(parseInt(q.value)>1) q.value=parseInt(q.value)-1;" style="width: 45px; height: 45px; background: transparent; border: none; color: #ffd700; cursor: pointer; font-size: 1.8rem;">−</button>
+          <input type="number" id="RichSexEdpQty" name="quantity" value="1" min="1" form="rich-sex-edp-buy-form" style="width: 52px; text-align: center; background: transparent; border: none; color: #ffd700; font-family: var(--font-body-family); font-size: 1.4rem;">
+          <button type="button" class="quantity__button" onclick="var q=document.getElementById('RichSexEdpQty'); q.value=parseInt(q.value)+1;" style="width: 45px; height: 45px; background: transparent; border: none; color: #ffd700; cursor: pointer; font-size: 1.8rem;">+</button>
+        </div>
+      </div>
+      {%- if ref_perfume != blank -%}
+        {%- form 'product', ref_perfume, id: 'rich-sex-edp-buy-form', class: 'form' -%}
+          <input type="hidden" name="id" id="RichSexEdpVariantId" value="53141632778550">
+          <input type="hidden" name="properties[Fragrance]" value="Rich Sex — Unisex Extrait de Parfum">
+          <div class="product-form__buttons" style="display: flex; flex-direction: column; gap: 10px;">
+            <button type="submit" name="add" class="product-form__submit button button--full-width button--secondary" style="cursor: pointer;">
+              <span>ADD TO CART</span>
+            </button>
+            {{ form | payment_button }}
+          </div>
+        {%- endform -%}
+      {%- else -%}
+        <form method="post" action="/cart/add" id="rich-sex-edp-buy-form">
+          <input type="hidden" name="id" id="RichSexEdpVariantId" value="53141632778550">
+          <input type="hidden" name="properties[Fragrance]" value="Rich Sex — Unisex Extrait de Parfum">
+          <button type="submit" name="add" class="product-form__submit button button--full-width button--secondary" style="cursor: pointer;">
+            <span>ADD TO CART</span>
+          </button>
+        </form>
+      {%- endif -%}
+      <div class="impulse-elixir-description rte">
+        <p>Bright citrus meets a lush, juicy burst of fruit in Rich Sex, creating an opening that feels bold, vibrant, and impossible to ignore. As it settles, smooth vanilla and warm amber blend with soft white musk for a sensual, lasting impression. Confident and captivating, this unisex fragrance is made for nights that call for a little extra attention.</p>
+        <p><strong>Fragrance Notes</strong></p>
+        <p>* Top: Sicilian orange, Calabrian bergamot, Sicilian lemon<br>* Middle: Fruits<br>* Base: White musk, Madagascar vanilla, amber</p>
+      </div>
+      <div style="margin-top: 8px;">
+        <a href="javascript:void(0)" onclick="navigator.clipboard && navigator.clipboard.writeText(window.location.href);" class="share-button__button" style="color: #ffd700; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; font-size: 1.3rem;">
+          <span class="svg-wrapper">{{- 'icon-share.svg' | inline_asset_content -}}</span> Share
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="ImpulseRichBehaviorEdpProductView" class="impulse-elixir-detail-view page-width">
+  <div class="impulse-elixir-grid">
+    <div class="impulse-elixir-media">
+      <img
+        src="{{ 'rich-behavior-extrait-de-parfum.jpg' | asset_url }}"
+        alt="Alexander Marie Rich Behavior — Unisex Extrait de Parfum"
+        loading="eager"
+        width="1000"
+        height="1200"
+      >
+    </div>
+    <div class="impulse-elixir-info">
+      <p style="margin:0; font-size: 1.2rem; letter-spacing: 0.15em; text-transform: uppercase;">ALEXANDER MARIE</p>
+      <h1 class="impulse-elixir-title">Alexander Marie Rich Behavior — Unisex Extrait de Parfum</h1>
+      <p id="RichBehaviorEdpPrice" class="impulse-elixir-price">$35.00 USD</p>
+      {%- if ref_perfume != blank -%}
+        <div style="font-size: 1.3rem;">
+          {%- form 'product', ref_perfume, id: 'rich-behavior-edp-installment', class: 'installment caption-large' -%}
+            <input type="hidden" name="id" value="53141632778550">
+            {{ form | payment_terms }}
+          {%- endform -%}
+        </div>
+      {%- endif -%}
+      <div>
+        <p style="margin: 0 0 8px; font-size: 1.3rem;">Size</p>
+        <div style="display: flex; gap: 10px;">
+          <button
+            type="button"
+            style="padding: 8px 20px; border: 1px solid #ffd700; background: #ffd700; color: #000000; font-family: var(--font-body-family); font-size: 1.3rem; cursor: pointer;"
+          >
+            15 ml
+          </button>
+        </div>
+      </div>
+      <div>
+        <p style="margin: 0 0 8px; font-size: 1.3rem;">Quantity</p>
+        <div class="quantity" style="width: 142px; border: 1px solid rgba(255, 215, 0, 0.55); display: flex; align-items: center;">
+          <button type="button" class="quantity__button" onclick="var q=document.getElementById('RichBehaviorEdpQty'); if(parseInt(q.value)>1) q.value=parseInt(q.value)-1;" style="width: 45px; height: 45px; background: transparent; border: none; color: #ffd700; cursor: pointer; font-size: 1.8rem;">−</button>
+          <input type="number" id="RichBehaviorEdpQty" name="quantity" value="1" min="1" form="rich-behavior-edp-buy-form" style="width: 52px; text-align: center; background: transparent; border: none; color: #ffd700; font-family: var(--font-body-family); font-size: 1.4rem;">
+          <button type="button" class="quantity__button" onclick="var q=document.getElementById('RichBehaviorEdpQty'); q.value=parseInt(q.value)+1;" style="width: 45px; height: 45px; background: transparent; border: none; color: #ffd700; cursor: pointer; font-size: 1.8rem;">+</button>
+        </div>
+      </div>
+      {%- if ref_perfume != blank -%}
+        {%- form 'product', ref_perfume, id: 'rich-behavior-edp-buy-form', class: 'form' -%}
+          <input type="hidden" name="id" id="RichBehaviorEdpVariantId" value="53141632778550">
+          <input type="hidden" name="properties[Fragrance]" value="Rich Behavior — Unisex Extrait de Parfum">
+          <div class="product-form__buttons" style="display: flex; flex-direction: column; gap: 10px;">
+            <button type="submit" name="add" class="product-form__submit button button--full-width button--secondary" style="cursor: pointer;">
+              <span>ADD TO CART</span>
+            </button>
+            {{ form | payment_button }}
+          </div>
+        {%- endform -%}
+      {%- else -%}
+        <form method="post" action="/cart/add" id="rich-behavior-edp-buy-form">
+          <input type="hidden" name="id" id="RichBehaviorEdpVariantId" value="53141632778550">
+          <input type="hidden" name="properties[Fragrance]" value="Rich Behavior — Unisex Extrait de Parfum">
+          <button type="submit" name="add" class="product-form__submit button button--full-width button--secondary" style="cursor: pointer;">
+            <span>ADD TO CART</span>
+          </button>
+        </form>
+      {%- endif -%}
+      <div class="impulse-elixir-description rte">
+        <p>A touch of mystery, wrapped in warmth. Rich Behavior opens with smooth bitter almond and the golden spice of saffron. Egyptian jasmine and Virginia cedar emerge at the heart, bringing a graceful floral character with a subtle woody edge. The fragrance settles into a warm, sensual blend of ambergris, woods, musk, ambroxan, and cashmeran, leaving a polished, memorable impression.</p>
+        <p><strong>Fragrance Notes</strong></p>
+        <p>* Top: Bitter almond, saffron<br>* Middle: Egyptian jasmine, Virginia cedar<br>* Base: Ambergris, woody notes, musk, ambroxan, cashmeran</p>
+      </div>
+      <div style="margin-top: 8px;">
+        <a href="javascript:void(0)" onclick="navigator.clipboard && navigator.clipboard.writeText(window.location.href);" class="share-button__button" style="color: #ffd700; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; font-size: 1.3rem;">
+          <span class="svg-wrapper">{{- 'icon-share.svg' | inline_asset_content -}}</span> Share
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="ImpulseMadamMarieEdpProductView" class="impulse-elixir-detail-view page-width">
+  <div class="impulse-elixir-grid">
+    <div class="impulse-elixir-media">
+      <img
+        src="{{ 'madam-marie-extrait-de-parfum.jpg' | asset_url }}"
+        alt="Alexander Marie Madam Marie — Extrait de Parfum"
+        loading="eager"
+        width="1000"
+        height="1200"
+      >
+    </div>
+    <div class="impulse-elixir-info">
+      <p style="margin:0; font-size: 1.2rem; letter-spacing: 0.15em; text-transform: uppercase;">ALEXANDER MARIE</p>
+      <h1 class="impulse-elixir-title">Alexander Marie Madam Marie — Women’s Extrait de Parfum</h1>
+      <p id="MadamMarieEdpPrice" class="impulse-elixir-price">$35.00 USD</p>
+      {%- if ref_perfume != blank -%}
+        <div style="font-size: 1.3rem;">
+          {%- form 'product', ref_perfume, id: 'madam-marie-edp-installment', class: 'installment caption-large' -%}
+            <input type="hidden" name="id" value="53141632778550">
+            {{ form | payment_terms }}
+          {%- endform -%}
+        </div>
+      {%- endif -%}
+      <div>
+        <p style="margin: 0 0 8px; font-size: 1.3rem;">Size</p>
+        <div style="display: flex; gap: 10px;">
+          <button
+            type="button"
+            style="padding: 8px 20px; border: 1px solid #ffd700; background: #ffd700; color: #000000; font-family: var(--font-body-family); font-size: 1.3rem; cursor: pointer;"
+          >
+            15 ml
+          </button>
+        </div>
+      </div>
+      <div>
+        <p style="margin: 0 0 8px; font-size: 1.3rem;">Quantity</p>
+        <div class="quantity" style="width: 142px; border: 1px solid rgba(255, 215, 0, 0.55); display: flex; align-items: center;">
+          <button type="button" class="quantity__button" onclick="var q=document.getElementById('MadamMarieEdpQty'); if(parseInt(q.value)>1) q.value=parseInt(q.value)-1;" style="width: 45px; height: 45px; background: transparent; border: none; color: #ffd700; cursor: pointer; font-size: 1.8rem;">−</button>
+          <input type="number" id="MadamMarieEdpQty" name="quantity" value="1" min="1" form="madam-marie-edp-buy-form" style="width: 52px; text-align: center; background: transparent; border: none; color: #ffd700; font-family: var(--font-body-family); font-size: 1.4rem;">
+          <button type="button" class="quantity__button" onclick="var q=document.getElementById('MadamMarieEdpQty'); q.value=parseInt(q.value)+1;" style="width: 45px; height: 45px; background: transparent; border: none; color: #ffd700; cursor: pointer; font-size: 1.8rem;">+</button>
+        </div>
+      </div>
+      {%- if ref_perfume != blank -%}
+        {%- form 'product', ref_perfume, id: 'madam-marie-edp-buy-form', class: 'form' -%}
+          <input type="hidden" name="id" id="MadamMarieEdpVariantId" value="53141632778550">
+          <input type="hidden" name="properties[Fragrance]" value="Madam Marie — Extrait de Parfum">
+          <div class="product-form__buttons" style="display: flex; flex-direction: column; gap: 10px;">
+            <button type="submit" name="add" class="product-form__submit button button--full-width button--secondary" style="cursor: pointer;">
+              <span>ADD TO CART</span>
+            </button>
+            {{ form | payment_button }}
+          </div>
+        {%- endform -%}
+      {%- else -%}
+        <form method="post" action="/cart/add" id="madam-marie-edp-buy-form">
+          <input type="hidden" name="id" id="MadamMarieEdpVariantId" value="53141632778550">
+          <input type="hidden" name="properties[Fragrance]" value="Madam Marie — Extrait de Parfum">
+          <button type="submit" name="add" class="product-form__submit button button--full-width button--secondary" style="cursor: pointer;">
+            <span>ADD TO CART</span>
+          </button>
+        </form>
+      {%- endif -%}
+      <div class="impulse-elixir-description rte">
+        <p>Let Madam Marie take you on a radiant, elegant escape. Juicy passionfruit and a spark of ginger create a lively first impression, softened by the warm sweetness of tonka bean. At the heart, velvety apricot blends with delicate freesia and the luminous floral-fruit character of osmanthus. As it settles, creamy lactones and smooth sandalwood mingle with soft musk for a warm, inviting finish.</p>
+        <p><strong>Fragrance Notes</strong></p>
+        <p>* Top: Passionfruit, tonka bean, ginger<br>* Middle: Apricot, freesia, osmanthus<br>* Base: Lactones, tonka bean, sandalwood, musk</p>
+      </div>
+      <div style="margin-top: 8px;">
+        <a href="javascript:void(0)" onclick="navigator.clipboard && navigator.clipboard.writeText(window.location.href);" class="share-button__button" style="color: #ffd700; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; font-size: 1.3rem;">
+          <span class="svg-wrapper">{{- 'icon-share.svg' | inline_asset_content -}}</span> Share
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="ImpulseLastNightMiamiEdpProductView" class="impulse-elixir-detail-view page-width">
+  <div class="impulse-elixir-grid">
+    <div class="impulse-elixir-media">
+      <img
+        src="{{ 'last-night-in-miami-extrait-de-parfum.jpg' | asset_url }}"
+        alt="Alexander Marie Last Night in Miami — Unisex Extrait de Parfum"
+        loading="eager"
+        width="1000"
+        height="1200"
+      >
+    </div>
+    <div class="impulse-elixir-info">
+      <p style="margin:0; font-size: 1.2rem; letter-spacing: 0.15em; text-transform: uppercase;">ALEXANDER MARIE</p>
+      <h1 class="impulse-elixir-title">Alexander Marie Last Night in Miami — Unisex Extrait de Parfum</h1>
+      <p id="LastNightMiamiEdpPrice" class="impulse-elixir-price">$35.00 USD</p>
+      {%- if ref_perfume != blank -%}
+        <div style="font-size: 1.3rem;">
+          {%- form 'product', ref_perfume, id: 'last-night-miami-edp-installment', class: 'installment caption-large' -%}
+            <input type="hidden" name="id" value="53141632778550">
+            {{ form | payment_terms }}
+          {%- endform -%}
+        </div>
+      {%- endif -%}
+      <div>
+        <p style="margin: 0 0 8px; font-size: 1.3rem;">Size</p>
+        <div style="display: flex; gap: 10px;">
+          <button
+            type="button"
+            style="padding: 8px 20px; border: 1px solid #ffd700; background: #ffd700; color: #000000; font-family: var(--font-body-family); font-size: 1.3rem; cursor: pointer;"
+          >
+            15 ml
+          </button>
+        </div>
+      </div>
+      <div>
+        <p style="margin: 0 0 8px; font-size: 1.3rem;">Quantity</p>
+        <div class="quantity" style="width: 142px; border: 1px solid rgba(255, 215, 0, 0.55); display: flex; align-items: center;">
+          <button type="button" class="quantity__button" onclick="var q=document.getElementById('LastNightMiamiEdpQty'); if(parseInt(q.value)>1) q.value=parseInt(q.value)-1;" style="width: 45px; height: 45px; background: transparent; border: none; color: #ffd700; cursor: pointer; font-size: 1.8rem;">−</button>
+          <input type="number" id="LastNightMiamiEdpQty" name="quantity" value="1" min="1" form="last-night-miami-edp-buy-form" style="width: 52px; text-align: center; background: transparent; border: none; color: #ffd700; font-family: var(--font-body-family); font-size: 1.4rem;">
+          <button type="button" class="quantity__button" onclick="var q=document.getElementById('LastNightMiamiEdpQty'); q.value=parseInt(q.value)+1;" style="width: 45px; height: 45px; background: transparent; border: none; color: #ffd700; cursor: pointer; font-size: 1.8rem;">+</button>
+        </div>
+      </div>
+      {%- if ref_perfume != blank -%}
+        {%- form 'product', ref_perfume, id: 'last-night-miami-edp-buy-form', class: 'form' -%}
+          <input type="hidden" name="id" id="LastNightMiamiEdpVariantId" value="53141632778550">
+          <input type="hidden" name="properties[Fragrance]" value="Last Night in Miami — Unisex Extrait de Parfum">
+          <div class="product-form__buttons" style="display: flex; flex-direction: column; gap: 10px;">
+            <button type="submit" name="add" class="product-form__submit button button--full-width button--secondary" style="cursor: pointer;">
+              <span>ADD TO CART</span>
+            </button>
+            {{ form | payment_button }}
+          </div>
+        {%- endform -%}
+      {%- else -%}
+        <form method="post" action="/cart/add" id="last-night-miami-edp-buy-form">
+          <input type="hidden" name="id" id="LastNightMiamiEdpVariantId" value="53141632778550">
+          <input type="hidden" name="properties[Fragrance]" value="Last Night in Miami — Unisex Extrait de Parfum">
+          <button type="submit" name="add" class="product-form__submit button button--full-width button--secondary" style="cursor: pointer;">
+            <span>ADD TO CART</span>
+          </button>
+        </form>
+      {%- endif -%}
+      <div class="impulse-elixir-description rte">
+        <p>Warm air, neon lights, and a night you wish would never end. Last Night in Miami opens with juicy mango, bright lemon, and red berries, sparked by a playful touch of ginger. As the evening unfolds, jasmine drifts through smooth cedar and the soft sweetness of coumarin. Rich oud, golden amber, musk, and earthy cypriol bring depth to the finish, capturing the warmth of close company and the memory of one unforgettable night.</p>
+        <p><strong>Fragrance Notes</strong></p>
+        <p>* Top: Mango, lemon, ginger, red berries<br>* Middle: Coumarin, jasmine, cedar<br>* Base: Musk, agarwood (oud), amber, cypriol oil (nagarmotha)</p>
+      </div>
+      <div style="margin-top: 8px;">
+        <a href="javascript:void(0)" onclick="navigator.clipboard && navigator.clipboard.writeText(window.location.href);" class="share-button__button" style="color: #ffd700; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; font-size: 1.3rem;">
+          <span class="svg-wrapper">{{- 'icon-share.svg' | inline_asset_content -}}</span> Share
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="ImpulseBlueFlameElixirProductView" class="impulse-elixir-detail-view page-width">
+  <div class="impulse-elixir-grid">
+    <div class="impulse-elixir-media">
+      <img
+        src="{{ 'blue-flame-body-elixir.jpg' | asset_url }}"
+        alt="Alexander Marie Blue Flame Body Elixir | 8 oz"
+        loading="eager"
+        width="1000"
+        height="1200"
+      >
+    </div>
+    <div class="impulse-elixir-info">
+      <p style="margin:0; font-size: 1.2rem; letter-spacing: 0.15em; text-transform: uppercase;">ALEXANDER MARIE</p>
+      <h1 class="impulse-elixir-title">Alexander Marie Blue Flame Body Elixir | 8 oz</h1>
+      <p class="impulse-elixir-price">$24.99 USD</p>
+      <button type="button" class="impulse-elixir-btn" disabled>ADD TO CART</button>
+      <div class="impulse-elixir-description rte">
+        <p>Blue Flame begins with the juicy sweetness of ripe pineapple, sharpened by grapefruit zest and a flicker of pink pepper. As the elixir warms on your skin, cardamom and fresh ginger come forward. A touch of cinnamon softens the spice before earthy vetiver and patchouli settle into a warm finish that invites a closer breath.</p>
+        <p>Smooth it over clean skin after a shower, while your skin is still warm. Shea, mango, and cocoa butters melt beneath your fingertips, while jojoba and grapeseed oils leave your skin feeling soft and supple. Wear Blue Flame on its own for an intimate touch of fragrance, or layer it beneath your Blue Flame parfum for a fuller expression of the scent.</p>
+        <p><strong>Fragrance Notes</strong></p>
+        <p>Top — Pineapple, Black Currant, Grapefruit, Pink Pepper, Lemon, Bergamot<br>Heart — Cardamom, Cinnamon, Ginger<br>Base — Vetiver, Patchouli</p>
+      </div>
+      <div style="margin-top: 8px;">
+        <a href="javascript:void(0)" onclick="navigator.clipboard && navigator.clipboard.writeText(window.location.href);" class="share-button__button" style="color: #ffd700; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; font-size: 1.3rem;">
+          <span class="svg-wrapper">{{- 'icon-share.svg' | inline_asset_content -}}</span> Share
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="Impulse7amEdpProductView" class="impulse-elixir-detail-view page-width">
+  <div class="impulse-elixir-grid">
+    <div class="impulse-elixir-media">
+      <img
+        src="{{ '7am-womens-extrait-de-parfum.jpg' | asset_url }}"
+        alt="Alexander Marie 7AM — Women’s Extrait de Parfum"
+        loading="eager"
+        width="1000"
+        height="1200"
+      >
+    </div>
+    <div class="impulse-elixir-info">
+      <p style="margin:0; font-size: 1.2rem; letter-spacing: 0.15em; text-transform: uppercase;">ALEXANDER MARIE</p>
+      <h1 class="impulse-elixir-title">Alexander Marie 7AM — Women’s Extrait de Parfum</h1>
+      <p id="SevenAmEdpPrice" class="impulse-elixir-price">$35.00 USD</p>
+      {%- if ref_perfume != blank -%}
+        <div style="font-size: 1.3rem;">
+          {%- form 'product', ref_perfume, id: 'seven-am-edp-installment', class: 'installment caption-large' -%}
+            <input type="hidden" name="id" value="53141632778550">
+            {{ form | payment_terms }}
+          {%- endform -%}
+        </div>
+      {%- endif -%}
+      <div>
+        <p style="margin: 0 0 8px; font-size: 1.3rem;">Size</p>
+        <div style="display: flex; gap: 10px;">
+          <button
+            type="button"
+            style="padding: 8px 20px; border: 1px solid #ffd700; background: #ffd700; color: #000000; font-family: var(--font-body-family); font-size: 1.3rem; cursor: pointer;"
+          >
+            15 ml
+          </button>
+        </div>
+      </div>
+      <div>
+        <p style="margin: 0 0 8px; font-size: 1.3rem;">Quantity</p>
+        <div class="quantity" style="width: 142px; border: 1px solid rgba(255, 215, 0, 0.55); display: flex; align-items: center;">
+          <button type="button" class="quantity__button" onclick="var q=document.getElementById('SevenAmEdpQty'); if(parseInt(q.value)>1) q.value=parseInt(q.value)-1;" style="width: 45px; height: 45px; background: transparent; border: none; color: #ffd700; cursor: pointer; font-size: 1.8rem;">−</button>
+          <input type="number" id="SevenAmEdpQty" name="quantity" value="1" min="1" form="seven-am-edp-buy-form" style="width: 52px; text-align: center; background: transparent; border: none; color: #ffd700; font-family: var(--font-body-family); font-size: 1.4rem;">
+          <button type="button" class="quantity__button" onclick="var q=document.getElementById('SevenAmEdpQty'); q.value=parseInt(q.value)+1;" style="width: 45px; height: 45px; background: transparent; border: none; color: #ffd700; cursor: pointer; font-size: 1.8rem;">+</button>
+        </div>
+      </div>
+      {%- if ref_perfume != blank -%}
+        {%- form 'product', ref_perfume, id: 'seven-am-edp-buy-form', class: 'form' -%}
+          <input type="hidden" name="id" id="SevenAmEdpVariantId" value="53141632778550">
+          <input type="hidden" name="properties[Fragrance]" value="7AM — Women’s Extrait de Parfum">
+          <div class="product-form__buttons" style="display: flex; flex-direction: column; gap: 10px;">
+            <button type="submit" name="add" class="product-form__submit button button--full-width button--secondary" style="cursor: pointer;">
+              <span>ADD TO CART</span>
+            </button>
+            {{ form | payment_button }}
+          </div>
+        {%- endform -%}
+      {%- else -%}
+        <form method="post" action="/cart/add" id="seven-am-edp-buy-form">
+          <input type="hidden" name="id" id="SevenAmEdpVariantId" value="53141632778550">
+          <input type="hidden" name="properties[Fragrance]" value="7AM — Women’s Extrait de Parfum">
+          <button type="submit" name="add" class="product-form__submit button button--full-width button--secondary" style="cursor: pointer;">
+            <span>ADD TO CART</span>
+          </button>
+        </form>
+      {%- endif -%}
+      <div class="impulse-elixir-description rte">
+        <p>Morning light spills across fresh linen as the world begins to wake. 7AM captures that quiet moment of possibility with bright lemon and citron, grounded by the clean warmth of cedar. Airy water hyacinth and delicate jasmine bloom at the heart, while pink pepper adds a subtle spark.</p>
+        <p>As the fragrance settles, soft white musk and powdery iris meet textured woods, earthy vetiver, and patchouli, warmed by amber. Fresh, graceful, and quietly sensual, 7AM is an invitation to begin the day feeling beautifully assured.</p>
+        <p><strong>Fragrance Notes</strong></p>
+        <p>* Top: Lemon, cedar, citron<br>* Middle: Water hyacinth, pink pepper, jasmine<br>* Base: White musk, patchouli, vetiver, teak wood, iris, amber</p>
+      </div>
+      <div style="margin-top: 8px;">
+        <a href="javascript:void(0)" onclick="navigator.clipboard && navigator.clipboard.writeText(window.location.href);" class="share-button__button" style="color: #ffd700; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; font-size: 1.3rem;">
+          <span class="svg-wrapper">{{- 'icon-share.svg' | inline_asset_content -}}</span> Share
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="ImpulseKissMeMidnightEdpProductView" class="impulse-elixir-detail-view page-width">
+  <div class="impulse-elixir-grid">
+    <div class="impulse-elixir-media">
+      <img
+        src="{{ 'kiss-me-at-midnight-extrait-de-parfum.jpg' | asset_url }}"
+        alt="Alexander Marie Kiss Me at Midnight — Extrait de Parfum"
+        loading="eager"
+        width="1000"
+        height="1200"
+      >
+    </div>
+    <div class="impulse-elixir-info">
+      <p style="margin:0; font-size: 1.2rem; letter-spacing: 0.15em; text-transform: uppercase;">ALEXANDER MARIE</p>
+      <h1 class="impulse-elixir-title">Alexander Marie Kiss Me at Midnight — Extrait de Parfum</h1>
+      <p id="KissMeMidnightEdpPrice" class="impulse-elixir-price">$35.00 USD</p>
+      {%- if ref_perfume != blank -%}
+        <div style="font-size: 1.3rem;">
+          {%- form 'product', ref_perfume, id: 'kiss-me-midnight-edp-installment', class: 'installment caption-large' -%}
+            <input type="hidden" name="id" value="53141632778550">
+            {{ form | payment_terms }}
+          {%- endform -%}
+        </div>
+      {%- endif -%}
+      <div>
+        <p style="margin: 0 0 8px; font-size: 1.3rem;">Size</p>
+        <div style="display: flex; gap: 10px;">
+          <button
+            type="button"
+            style="padding: 8px 20px; border: 1px solid #ffd700; background: #ffd700; color: #000000; font-family: var(--font-body-family); font-size: 1.3rem; cursor: pointer;"
+          >
+            15 ml
+          </button>
+        </div>
+      </div>
+      <div>
+        <p style="margin: 0 0 8px; font-size: 1.3rem;">Quantity</p>
+        <div class="quantity" style="width: 142px; border: 1px solid rgba(255, 215, 0, 0.55); display: flex; align-items: center;">
+          <button type="button" class="quantity__button" onclick="var q=document.getElementById('KissMeMidnightEdpQty'); if(parseInt(q.value)>1) q.value=parseInt(q.value)-1;" style="width: 45px; height: 45px; background: transparent; border: none; color: #ffd700; cursor: pointer; font-size: 1.8rem;">−</button>
+          <input type="number" id="KissMeMidnightEdpQty" name="quantity" value="1" min="1" form="kiss-me-midnight-edp-buy-form" style="width: 52px; text-align: center; background: transparent; border: none; color: #ffd700; font-family: var(--font-body-family); font-size: 1.4rem;">
+          <button type="button" class="quantity__button" onclick="var q=document.getElementById('KissMeMidnightEdpQty'); q.value=parseInt(q.value)+1;" style="width: 45px; height: 45px; background: transparent; border: none; color: #ffd700; cursor: pointer; font-size: 1.8rem;">+</button>
+        </div>
+      </div>
+      {%- if ref_perfume != blank -%}
+        {%- form 'product', ref_perfume, id: 'kiss-me-midnight-edp-buy-form', class: 'form' -%}
+          <input type="hidden" name="id" id="KissMeMidnightEdpVariantId" value="53141632778550">
+          <input type="hidden" name="properties[Fragrance]" value="Kiss Me at Midnight — Extrait de Parfum">
+          <div class="product-form__buttons" style="display: flex; flex-direction: column; gap: 10px;">
+            <button type="submit" name="add" class="product-form__submit button button--full-width button--secondary" style="cursor: pointer;">
+              <span>ADD TO CART</span>
+            </button>
+            {{ form | payment_button }}
+          </div>
+        {%- endform -%}
+      {%- else -%}
+        <form method="post" action="/cart/add" id="kiss-me-midnight-edp-buy-form">
+          <input type="hidden" name="id" id="KissMeMidnightEdpVariantId" value="53141632778550">
+          <input type="hidden" name="properties[Fragrance]" value="Kiss Me at Midnight — Extrait de Parfum">
+          <button type="submit" name="add" class="product-form__submit button button--full-width button--secondary" style="cursor: pointer;">
+            <span>ADD TO CART</span>
+          </button>
+        </form>
+      {%- endif -%}
+      <div class="impulse-elixir-description rte">
+        <p>Imagine a walk on the beach after dark, the sand still warm beneath your feet. Kiss Me at Midnight opens with tart passionfruit and ripe peach, brightened by crisp pear, raspberry, and a touch of cassis. As the fruit softens, lily of the valley unfolds with the freshness of white petals in the night air. Vanilla melts into creamy sandalwood on the skin, while musk, earthy patchouli, and powdery heliotrope leave a soft, intimate trail. Wear it for the kind of goodnight that turns into one more kiss.</p>
+        <p><strong>Fragrance Notes</strong></p>
+        <p>* Top — Passionfruit, peach, pear, raspberry, cassis, sand<br>* Middle — Lily of the valley<br>* Base — Musk, sandalwood, vanilla, patchouli, heliotrope</p>
+      </div>
+      <div style="margin-top: 8px;">
+        <a href="javascript:void(0)" onclick="navigator.clipboard && navigator.clipboard.writeText(window.location.href);" class="share-button__button" style="color: #ffd700; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; font-size: 1.3rem;">
+          <span class="svg-wrapper">{{- 'icon-share.svg' | inline_asset_content -}}</span> Share
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="ImpulseSirAlexanderEdpProductView" class="impulse-elixir-detail-view page-width">
+  <div class="impulse-elixir-grid">
+    <div class="impulse-elixir-media">
+      <img
+        src="{{ 'sir-alexander-mens-extrait-de-parfum.jpg' | asset_url }}"
+        alt="Alexander Marie Sir Alexander — Men’s Extrait de Parfum"
+        loading="eager"
+        width="1000"
+        height="1200"
+      >
+    </div>
+    <div class="impulse-elixir-info">
+      <p style="margin:0; font-size: 1.2rem; letter-spacing: 0.15em; text-transform: uppercase;">ALEXANDER MARIE</p>
+      <h1 class="impulse-elixir-title">Alexander Marie Sir Alexander — Men’s Extrait de Parfum</h1>
+      <p id="SirAlexanderEdpPrice" class="impulse-elixir-price">$35.00 USD</p>
+      {%- if ref_perfume != blank -%}
+        <div style="font-size: 1.3rem;">
+          {%- form 'product', ref_perfume, id: 'sir-alexander-edp-installment', class: 'installment caption-large' -%}
+            <input type="hidden" name="id" value="53141632778550">
+            {{ form | payment_terms }}
+          {%- endform -%}
+        </div>
+      {%- endif -%}
+      <div>
+        <p style="margin: 0 0 8px; font-size: 1.3rem;">Size</p>
+        <div style="display: flex; gap: 10px;">
+          <button
+            type="button"
+            style="padding: 8px 20px; border: 1px solid #ffd700; background: #ffd700; color: #000000; font-family: var(--font-body-family); font-size: 1.3rem; cursor: pointer;"
+          >
+            15 ml
+          </button>
+        </div>
+      </div>
+      <div>
+        <p style="margin: 0 0 8px; font-size: 1.3rem;">Quantity</p>
+        <div class="quantity" style="width: 142px; border: 1px solid rgba(255, 215, 0, 0.55); display: flex; align-items: center;">
+          <button type="button" class="quantity__button" onclick="var q=document.getElementById('SirAlexanderEdpQty'); if(parseInt(q.value)>1) q.value=parseInt(q.value)-1;" style="width: 45px; height: 45px; background: transparent; border: none; color: #ffd700; cursor: pointer; font-size: 1.8rem;">−</button>
+          <input type="number" id="SirAlexanderEdpQty" name="quantity" value="1" min="1" form="sir-alexander-edp-buy-form" style="width: 52px; text-align: center; background: transparent; border: none; color: #ffd700; font-family: var(--font-body-family); font-size: 1.4rem;">
+          <button type="button" class="quantity__button" onclick="var q=document.getElementById('SirAlexanderEdpQty'); q.value=parseInt(q.value)+1;" style="width: 45px; height: 45px; background: transparent; border: none; color: #ffd700; cursor: pointer; font-size: 1.8rem;">+</button>
+        </div>
+      </div>
+      {%- if ref_perfume != blank -%}
+        {%- form 'product', ref_perfume, id: 'sir-alexander-edp-buy-form', class: 'form' -%}
+          <input type="hidden" name="id" id="SirAlexanderEdpVariantId" value="53141632778550">
+          <input type="hidden" name="properties[Fragrance]" value="Sir Alexander — Men’s Extrait de Parfum">
+          <div class="product-form__buttons" style="display: flex; flex-direction: column; gap: 10px;">
+            <button type="submit" name="add" class="product-form__submit button button--full-width button--secondary" style="cursor: pointer;">
+              <span>ADD TO CART</span>
+            </button>
+            {{ form | payment_button }}
+          </div>
+        {%- endform -%}
+      {%- else -%}
+        <form method="post" action="/cart/add" id="sir-alexander-edp-buy-form">
+          <input type="hidden" name="id" id="SirAlexanderEdpVariantId" value="53141632778550">
+          <input type="hidden" name="properties[Fragrance]" value="Sir Alexander — Men’s Extrait de Parfum">
+          <button type="submit" name="add" class="product-form__submit button button--full-width button--secondary" style="cursor: pointer;">
+            <span>ADD TO CART</span>
+          </button>
+        </form>
+      {%- endif -%}
+      <div class="impulse-elixir-description rte">
+        <p>Make a memorable entrance with Sir Alexander, a confident blend of crisp citrus, fresh green notes, and refined warmth. Grapefruit, lemon, and lime open with a bright, invigorating spark, balanced by galbanum’s clean, aromatic edge. Apple, pink pepper, and elegant florals bring character to the heart, while smooth woods add depth. Ambergris, musk, leather, and labdanum settle into a rich finish, softened by benzoin and vanilla.</p>
+        <p>Distinctive and sophisticated, Sir Alexander is made for the man who carries himself with quiet confidence.</p>
+        <p><strong>Fragrance Notes</strong></p>
+        <p>* Top: Grapefruit, lemon, galbanum, lime<br>* Middle: Apple, lily of the valley, woody notes, pink pepper, jasmine, rose<br>* Base: Ambergris, musk, leather, labdanum, benzoin, vanilla</p>
+      </div>
+      <div style="margin-top: 8px;">
+        <a href="javascript:void(0)" onclick="navigator.clipboard && navigator.clipboard.writeText(window.location.href);" class="share-button__button" style="color: #ffd700; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; font-size: 1.3rem;">
+          <span class="svg-wrapper">{{- 'icon-share.svg' | inline_asset_content -}}</span> Share
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="ImpulseElixirRelatedProducts" class="impulse-elixir-detail-view page-width" style="padding-top: 36px; padding-bottom: 44px;">
+  <h2 class="related-products__heading inline-richtext h2" style="color: #ffd700; text-transform: uppercase; margin-bottom: 28px;">
+    You may also like
+  </h2>
+  <ul class="grid product-grid grid--4-col-desktop grid--2-col-tablet-down" role="list">
+    {%- for product in collection.products limit: 4 -%}
+      <li class="grid__item">
+        {% render 'card-product',
+          card_product: product,
+          media_aspect_ratio: 'square',
+          image_shape: 'default',
+          show_secondary_image: true,
+          show_vendor: false,
+          show_rating: false,
+          lazy_load: false,
+          quick_add: 'none',
+          section_id: section.id
+        %}
+      </li>
+    {%- endfor -%}
+  </ul>
+</div>
+
+<script>
+  (function() {
+    var search = window.location.search;
+    var activeView = null;
+    if (search.indexOf('product=alexander-marie-self-love-body-elixir') !== -1) {
+      activeView = document.getElementById('ImpulseElixirProductView');
+    } else if (search.indexOf('product=alexander-marie-magnificent-mile-body-elixir') !== -1) {
+      activeView = document.getElementById('ImpulseMagMileElixirProductView');
+    } else if (search.indexOf('product=alexander-marie-breakfast-in-the-hamptons-body-elixir') !== -1) {
+      activeView = document.getElementById('ImpulseHamptonsElixirProductView');
+    } else if (search.indexOf('product=alexander-marie-rich-behavior-body-elixir') !== -1) {
+      activeView = document.getElementById('ImpulseRichBehaviorElixirProductView');
+    } else if (search.indexOf('product=alexander-marie-blue-flame-body-elixir') !== -1) {
+      activeView = document.getElementById('ImpulseBlueFlameElixirProductView');
+    } else if (search.indexOf('product=alexander-marie-breakfast-in-the-hamptons-unisex-eau-de-parfum') !== -1) {
+      activeView = document.getElementById('ImpulseHamptonsEdpProductView');
+    } else if (search.indexOf('product=alexander-marie-rich-sex-unisex-extrait-de-parfum') !== -1) {
+      activeView = document.getElementById('ImpulseRichSexEdpProductView');
+    } else if (search.indexOf('product=alexander-marie-rich-behavior-unisex-extrait-de-parfum') !== -1) {
+      activeView = document.getElementById('ImpulseRichBehaviorEdpProductView');
+    } else if (search.indexOf('product=alexander-marie-madam-marie-extrait-de-parfum') !== -1) {
+      activeView = document.getElementById('ImpulseMadamMarieEdpProductView');
+    } else if (search.indexOf('product=alexander-marie-last-night-in-miami-unisex-extrait-de-parfum') !== -1) {
+      activeView = document.getElementById('ImpulseLastNightMiamiEdpProductView');
+    } else if (search.indexOf('product=alexander-marie-7am-womens-extrait-de-parfum') !== -1) {
+      activeView = document.getElementById('Impulse7amEdpProductView');
+    } else if (search.indexOf('product=alexander-marie-kiss-me-at-midnight-extrait-de-parfum') !== -1) {
+      activeView = document.getElementById('ImpulseKissMeMidnightEdpProductView');
+    } else if (search.indexOf('product=alexander-marie-sir-alexander-mens-extrait-de-parfum') !== -1) {
+      activeView = document.getElementById('ImpulseSirAlexanderEdpProductView');
+    }
+    if (activeView) {
+      activeView.style.display = 'block';
+      var related = document.getElementById('ImpulseElixirRelatedProducts');
+      if (related) related.style.display = 'block';
+      document.addEventListener('DOMContentLoaded', function() {
+        var grid = document.querySelector('collection-component');
+        if (grid) grid.style.display = 'none';
+        var banner = document.querySelector('.collection-hero');
+        if (banner) banner.style.display = 'none';
+      });
+    }
+  })();
+</script>
+
+<collection-component
+  view-event-payload="{{ collection | standard_event_data: 'view' | escape }}"
+  data-collection-id="{{ collection.id }}"
+>
+  <div class="section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }}">
+    {%- paginate collection.products by section.settings.products_per_page -%}
+      {% comment %} Sort is the first tabbable element when filter type is vertical {% endcomment %}
+      {%- if section.settings.enable_sorting and section.settings.filter_type == 'vertical' -%}
+        <facet-filters-form class="facets facets-vertical-sort page-width small-hide">
+          <form class="facets-vertical-form" id="FacetSortForm">
+            <div class="facet-filters sorting caption">
+              <div class="facet-filters__field">
+                <h2 class="facet-filters__label caption-large text-body">
+                  <label for="SortBy">{{ 'products.facets.sort_by_label' | t }}</label>
+                </h2>
+                <div class="select">
+                  {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+                  <select
+                    name="sort_by"
+                    class="facet-filters__sort select__select caption-large"
+                    id="SortBy"
+                    aria-describedby="a11y-refresh-page-message"
+                  >
+                    {%- for option in collection.sort_options -%}
+                      <option
+                        value="{{ option.value | escape }}"
+                        {% if option.value == sort_by %}
+                          selected="selected"
+                        {% endif %}
+                      >
+                        {{ option.name | escape }}
+                      </option>
+                    {%- endfor -%}
+                  </select>
+                  <span class="svg-wrapper">
+                    {{- 'icon-caret.svg' | inline_asset_content -}}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div class="product-count-vertical light" role="status">
+              {%- liquid
+                assign extra_catalog_count = 13
+                for p in collections['all'].products
+                  if p.handle == 'alexander-marie-self-love-body-elixir' or p.title contains 'Self Love Body Elixir'
+                    assign extra_catalog_count = extra_catalog_count | minus: 1
+                  elsif p.handle == 'alexander-marie-magnificent-mile-body-elixir' or p.title contains 'Magnificent Mile Body Elixir'
+                    assign extra_catalog_count = extra_catalog_count | minus: 1
+                  elsif p.handle == 'alexander-marie-breakfast-in-the-hamptons-body-elixir' or p.title contains 'Breakfast In the Hamptons Body Elixir'
+                    assign extra_catalog_count = extra_catalog_count | minus: 1
+                  elsif p.handle == 'alexander-marie-rich-behavior-body-elixir' or p.title contains 'Rich Behavior Body Elixir'
+                    assign extra_catalog_count = extra_catalog_count | minus: 1
+                  elsif p.handle == 'alexander-marie-blue-flame-body-elixir' or p.title contains 'Blue Flame Body Elixir'
+                    assign extra_catalog_count = extra_catalog_count | minus: 1
+                  elsif p.handle == 'alexander-marie-breakfast-in-the-hamptons-unisex-eau-de-parfum' or p.title contains 'Breakfast in the Hamptons — Unisex Eau de Parfum'
+                    assign extra_catalog_count = extra_catalog_count | minus: 1
+                  elsif p.handle == 'alexander-marie-rich-sex-unisex-extrait-de-parfum' or p.title contains 'Rich Sex —'
+                    assign extra_catalog_count = extra_catalog_count | minus: 1
+                  elsif p.handle == 'alexander-marie-rich-behavior-unisex-extrait-de-parfum' or p.title contains 'Rich Behavior —'
+                    assign extra_catalog_count = extra_catalog_count | minus: 1
+                  elsif p.handle == 'alexander-marie-madam-marie-extrait-de-parfum' or p.title contains 'Madam Marie —'
+                    assign extra_catalog_count = extra_catalog_count | minus: 1
+                  elsif p.handle == 'alexander-marie-last-night-in-miami-unisex-extrait-de-parfum' or p.title contains 'Last Night in Miami'
+                    assign extra_catalog_count = extra_catalog_count | minus: 1
+                  elsif p.handle == 'alexander-marie-7am-womens-extrait-de-parfum' or p.title contains '7AM —'
+                    assign extra_catalog_count = extra_catalog_count | minus: 1
+                  elsif p.handle == 'alexander-marie-kiss-me-at-midnight-extrait-de-parfum' or p.title contains 'Kiss Me at Midnight'
+                    assign extra_catalog_count = extra_catalog_count | minus: 1
+                  elsif p.handle == 'alexander-marie-sir-alexander-mens-extrait-de-parfum' or p.title contains 'Sir Alexander —'
+                    assign extra_catalog_count = extra_catalog_count | minus: 1
+                  endif
+                endfor
+                if extra_catalog_count < 0
+                  assign extra_catalog_count = 0
+                endif
+                assign display_products_count = collection.products_count | plus: extra_catalog_count
+                assign display_all_products_count = collection.all_products_count | plus: extra_catalog_count
+              -%}
+              <h2 class="product-count__text text-body">
+                <span id="ProductCountDesktop">
+                  {%- if collection.results_count -%}
+                    {{
+                      'templates.search.results_with_count'
+                      | t: terms: collection.terms, count: collection.results_count
+                    }}
+                  {%- elsif collection.products_count == collection.all_products_count -%}
+                    {{ 'products.facets.product_count_simple' | t: count: display_products_count }}
+                  {%- else -%}
+                    {{
+                      'products.facets.product_count'
+                      | t: product_count: display_products_count, count: display_all_products_count
+                    }}
+                  {%- endif -%}
+                </span>
+              </h2>
+              {%- render 'loading-spinner' -%}
+            </div>
+          </form>
+        </facet-filters-form>
+      {%- endif -%}
+
+      <div class="{% if section.settings.filter_type == 'vertical' %} facets-vertical page-width{% endif %}">
+        {{ 'component-facets.css' | asset_url | stylesheet_tag }}
+        <script src="{{ 'facets.js' | asset_url }}" defer="defer"></script>
+        {%- if section.settings.enable_filtering or section.settings.enable_sorting -%}
+          <aside
+            aria-labelledby="verticalTitle"
+            class="facets-wrapper{% unless section.settings.enable_filtering %} facets-wrapper--no-filters{% endunless %}{% if section.settings.filter_type != 'vertical' %} page-width{% endif %}"
+            id="main-collection-filters"
+            data-id="{{ section.id }}"
+          >
+            {% render 'facets',
+              results: collection,
+              enable_filtering: section.settings.enable_filtering,
+              enable_sorting: section.settings.enable_sorting,
+              filter_type: section.settings.filter_type
+            %}
+          </aside>
+        {%- endif -%}
+
+        <div
+          class="product-grid-container{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+          id="ProductGridContainer"
+          {% if settings.animations_reveal_on_scroll %}
+            data-cascade
+          {% endif %}
+        >
+          {%- if collection.products.size == 0 -%}
+            <div class="collection collection--empty page-width" id="product-grid" data-id="{{ section.id }}">
+              <div class="loading-overlay gradient"></div>
+              <div class="title-wrapper center">
+                <h2 class="title title--primary">
+                  {{ 'sections.collection_template.empty' | t -}}
+                  <br>
+                  {{
+                    'sections.collection_template.use_fewer_filters_html'
+                    | t: link: collection.url, class: 'underlined-link link'
+                  }}
+                </h2>
+              </div>
+            </div>
+          {%- else -%}
+            <div
+              class="collection{% if section.settings.filter_type != 'vertical' %} page-width{% endif %}"
+            >
+              <div class="loading-overlay gradient"></div>
+              <ul
+                id="product-grid"
+                data-id="{{ section.id }}"
+                class="
+                  grid product-grid grid--{{ section.settings.columns_mobile }}-col-tablet-down
+                  grid--{{ section.settings.columns_desktop }}-col-desktop
+                  {% if section.settings.quick_add == 'bulk' %} collection-quick-add-bulk{% endif %}
+                "
+              >
+                {% assign skip_card_product_styles = false %}
+                {% render 'card-body-elixir' %}
+                {%- for product in collection.products -%}
+                  {% assign lazy_load = false %}
+                  {%- if forloop.index > 2 -%}
+                    {%- assign lazy_load = true -%}
+                  {%- endif -%}
+                  <li
+                    class="grid__item{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+                    {% if settings.animations_reveal_on_scroll %}
+                      data-cascade
+                      style="--animation-order: {{ forloop.index }};"
+                    {% endif %}
+                  >
+                    {% render 'card-product',
+                      card_product: product,
+                      media_aspect_ratio: section.settings.image_ratio,
+                      image_shape: section.settings.image_shape,
+                      show_secondary_image: section.settings.show_secondary_image,
+                      show_vendor: section.settings.show_vendor,
+                      show_rating: section.settings.show_rating,
+                      lazy_load: lazy_load,
+                      skip_styles: skip_card_product_styles,
+                      quick_add: section.settings.quick_add,
+                      section_id: section.id,
+                      product_view_context: 'collection'
+                    %}
+                  </li>
+                  {%- assign skip_card_product_styles = true -%}
+                {%- endfor -%}
+              </ul>
+
+              {%- if paginate.pages > 1 -%}
+                {% render 'pagination', paginate: paginate, anchor: '' %}
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endpaginate -%}
+    {% if section.settings.image_shape == 'arch' %}
+      {{ 'mask-arch.svg' | inline_asset_content }}
+    {%- endif -%}
+  </div>
+</collection-component>
+
+{% schema %}
+{
+  "name": "t:sections.main-collection-product-grid.name",
+  "class": "section",
+  "settings": [
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "min": 8,
+      "max": 36,
+      "step": 4,
+      "default": 16,
+      "label": "t:sections.main-collection-product-grid.settings.products_per_page.label"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 4,
+      "label": "t:sections.main-collection-product-grid.settings.columns_desktop.label"
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "default": "2",
+      "label": "t:sections.main-collection-product-grid.settings.columns_mobile.label",
+      "options": [
+        {
+          "value": "1",
+          "label": "t:sections.main-collection-product-grid.settings.columns_mobile.options__1.label"
+        },
+        {
+          "value": "2",
+          "label": "t:sections.main-collection-product-grid.settings.columns_mobile.options__2.label"
+        }
+      ]
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "info": "t:sections.all.colors.has_cards_info",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.main-collection-product-grid.settings.header__3.content"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "options": [
+        {
+          "value": "adapt",
+          "label": "t:sections.main-collection-product-grid.settings.image_ratio.options__1.label"
+        },
+        {
+          "value": "portrait",
+          "label": "t:sections.main-collection-product-grid.settings.image_ratio.options__2.label"
+        },
+        {
+          "value": "square",
+          "label": "t:sections.main-collection-product-grid.settings.image_ratio.options__3.label"
+        }
+      ],
+      "default": "adapt",
+      "label": "t:sections.main-collection-product-grid.settings.image_ratio.label"
+    },
+    {
+      "type": "select",
+      "id": "image_shape",
+      "options": [
+        {
+          "value": "default",
+          "label": "t:sections.all.image_shape.options__1.label"
+        },
+        {
+          "value": "arch",
+          "label": "t:sections.all.image_shape.options__2.label"
+        },
+        {
+          "value": "blob",
+          "label": "t:sections.all.image_shape.options__3.label"
+        },
+        {
+          "value": "chevronleft",
+          "label": "t:sections.all.image_shape.options__4.label"
+        },
+        {
+          "value": "chevronright",
+          "label": "t:sections.all.image_shape.options__5.label"
+        },
+        {
+          "value": "diamond",
+          "label": "t:sections.all.image_shape.options__6.label"
+        },
+        {
+          "value": "parallelogram",
+          "label": "t:sections.all.image_shape.options__7.label"
+        },
+        {
+          "value": "round",
+          "label": "t:sections.all.image_shape.options__8.label"
+        }
+      ],
+      "default": "default",
+      "label": "t:sections.all.image_shape.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_secondary_image",
+      "default": false,
+      "label": "t:sections.main-collection-product-grid.settings.show_secondary_image.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "default": false,
+      "label": "t:sections.main-collection-product-grid.settings.show_vendor.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_rating",
+      "default": false,
+      "label": "t:sections.main-collection-product-grid.settings.show_rating.label",
+      "info": "t:sections.main-collection-product-grid.settings.show_rating.info"
+    },
+    {
+      "type": "select",
+      "id": "quick_add",
+      "default": "none",
+      "label": "t:sections.main-collection-product-grid.settings.quick_add.label",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.main-collection-product-grid.settings.quick_add.options.option_1"
+        },
+        {
+          "value": "standard",
+          "label": "t:sections.main-collection-product-grid.settings.quick_add.options.option_2"
+        },
+        {
+          "value": "bulk",
+          "label": "t:sections.main-collection-product-grid.settings.quick_add.options.option_3"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "t:sections.main-collection-product-grid.settings.header__1.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_filtering",
+      "default": true,
+      "label": "t:sections.main-collection-product-grid.settings.enable_filtering.label",
+      "info": "t:sections.main-collection-product-grid.settings.enable_filtering.info"
+    },
+    {
+      "type": "select",
+      "id": "filter_type",
+      "options": [
+        {
+          "value": "horizontal",
+          "label": "t:sections.main-collection-product-grid.settings.filter_type.options__1.label"
+        },
+        {
+          "value": "vertical",
+          "label": "t:sections.main-collection-product-grid.settings.filter_type.options__2.label"
+        },
+        {
+          "value": "drawer",
+          "label": "t:sections.main-collection-product-grid.settings.filter_type.options__3.label"
+        }
+      ],
+      "default": "horizontal",
+      "label": "t:sections.main-collection-product-grid.settings.filter_type.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sorting",
+      "default": true,
+      "label": "t:sections.main-collection-product-grid.settings.enable_sorting.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 36
+    }
+  ]
+}
+{% endschema %}

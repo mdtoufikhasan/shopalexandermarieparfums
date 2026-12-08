@@ -1,0 +1,21 @@
+{%- liquid
+  assign formatted_title = title
+  if title == 'Self Love extrait de Parfum "Female"'
+    assign formatted_title = "Self Love — Women’s Extrait de Parfum (60 ml)"
+  elsif title == 'Self Love extrait de Parfum'
+    assign formatted_title = "Self Love — Women’s Extrait de Parfum"
+  elsif title == 'Self love TWIST-UP TRAVEL PERFUME ATOMIZER (10 ml)'
+    assign formatted_title = "Self Love — Women’s TWIST-UP TRAVEL PERFUME ATOMIZER (10 ml)"
+  elsif title == 'Blue Flame Extrait De Parfume Men’s'
+    assign formatted_title = "Blue Flame — Men’s Extrait De Parfume (60 ml)"
+  elsif title == 'Blue Flame Extrait De Parfume'
+    assign formatted_title = "Blue Flame — Men’s Extrait De Parfume"
+  elsif title == 'Blue flame TWIST-UP TRAVEL PERFUME ATOMIZER (10 ml)'
+    assign formatted_title = "Blue Flame — Men’s TWIST-UP TRAVEL PERFUME ATOMIZER (10 ml)"
+  elsif title == 'Magnificent Mile Extrait de Parfum "Unisex"'
+    assign formatted_title = "Magnificent Mile — Unisex Extrait de Parfum (60 ml)"
+  elsif title == 'Magnificent Mile Extrait de Parfum'
+    assign formatted_title = "Magnificent Mile — Unisex Extrait de Parfum"
+  endif
+-%}
+{{- formatted_title | escape -}}

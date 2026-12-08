@@ -1,0 +1,164 @@
+{%- style -%}
+  .impulse-elixir-section {
+    padding: 44px 0;
+    background-color: #000000;
+    color: #ffd700;
+  }
+
+  .impulse-elixir-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: start;
+  }
+
+  @media screen and (max-width: 749px) {
+    .impulse-elixir-grid {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+  }
+
+  .impulse-elixir-media {
+    width: 100%;
+    border-radius: 0;
+    overflow: hidden;
+  }
+
+  .impulse-elixir-media img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+  }
+
+  .impulse-elixir-info {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    text-align: left;
+  }
+
+  .impulse-elixir-title {
+    font-family: var(--font-heading-family);
+    font-size: clamp(2.6rem, 3.2vw, 3.8rem);
+    line-height: 1.2;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #ffd700;
+    margin: 0;
+  }
+
+  .impulse-elixir-price {
+    font-family: var(--font-body-family);
+    font-size: 1.8rem;
+    color: #ffd700;
+    margin: 0;
+  }
+
+  .impulse-elixir-description {
+    font-family: var(--font-body-family);
+    font-size: 1.5rem;
+    line-height: 1.7;
+    color: #ffd700;
+  }
+
+  .impulse-elixir-description p {
+    margin: 0 0 14px;
+  }
+
+  .impulse-elixir-btn {
+    width: 100%;
+    padding: 15px 24px;
+    border: 1px solid #ffd700;
+    background-color: transparent;
+    color: #ffd700;
+    font-family: var(--font-body-family);
+    font-size: 1.3rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.55;
+    cursor: not-allowed;
+    pointer-events: none;
+    margin-top: 6px;
+  }
+{%- endstyle -%}
+
+<section id="impulse-body-elixir-section" class="impulse-elixir-section">
+  <div class="page-width">
+    <div class="impulse-elixir-grid">
+      <div class="impulse-elixir-media">
+        {%- if section.settings.image != blank -%}
+          {{
+            section.settings.image
+            | image_url: width: 1200
+            | image_tag: loading: 'lazy', alt: section.settings.title
+          }}
+        {%- else -%}
+          <img
+            src="{{ 'self-love-body-elixir.jpg' | asset_url }}"
+            alt="{{ section.settings.title | escape }}"
+            loading="lazy"
+            width="1000"
+            height="1200"
+          >
+        {%- endif -%}
+      </div>
+
+      <div class="impulse-elixir-info">
+        <h2 class="impulse-elixir-title">{{ section.settings.title }}</h2>
+        <p class="impulse-elixir-price">{{ section.settings.price }}</p>
+
+        <button type="button" class="impulse-elixir-btn" disabled>
+          {{ section.settings.button_text }}
+        </button>
+
+        <div class="impulse-elixir-description rte">
+          {{ section.settings.description }}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Body Elixir Showcase",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Product Image"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Product Title",
+      "default": "Alexander Marie Self Love Body Elixir"
+    },
+    {
+      "type": "text",
+      "id": "price",
+      "label": "Price",
+      "default": "$24.99 USD"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Disabled Button Text",
+      "default": "ADD TO CART"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description & Ingredients",
+      "default": "<p>Make everyday care feel like a private moment of luxury. Self Love Body Elixir melts into skin with a rich blend of unrefined shea butter, mango butter, and cocoa butter, complemented by jojoba and grapeseed oils. Arrowroot powder gives the formula a soft, smooth finish, while sunflower-derived vitamin E completes this coconut-free blend.</p><p>Massage onto skin whenever you want a nourishing touch and a little reminder to care for yourself.</p><p><strong>Ingredients — Coconut-Free Formula:</strong><br/>Unrefined shea butter, mango butter, cocoa butter, jojoba oil, grapeseed oil, arrowroot powder, sunflower-derived vitamin E.</p>"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Body Elixir Showcase"
+    }
+  ]
+}
+{% endschema %}

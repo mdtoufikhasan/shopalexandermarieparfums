@@ -1,0 +1,574 @@
+{%- style -%}
+  .impulse-site-footer {
+    background-color: #ffffff;
+    color: #000000;
+    padding: 60px 0;
+    font-size: 1.36rem;
+    line-height: 1.6;
+  }
+
+  @media only screen and (max-width: 768px) {
+    .impulse-site-footer {
+      padding: 40px 0 30px;
+      text-align: center;
+    }
+  }
+
+  .impulse-footer__grid {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  .impulse-footer__logo-row {
+    width: 100%;
+    margin-bottom: 55px;
+    text-align: left;
+  }
+
+  @media only screen and (max-width: 768px) {
+    .impulse-footer__logo-row {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+  }
+
+  .impulse-footer__logo a {
+    display: inline-block;
+    height: 115px;
+  }
+
+  .impulse-footer__logo img {
+    max-height: 115px;
+    width: auto;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  .impulse-footer__menu-col {
+    width: 63%;
+    padding-right: 30px;
+    text-align: left;
+  }
+
+  .impulse-footer__newsletter-col {
+    width: 33%;
+    text-align: left;
+  }
+
+  @media only screen and (max-width: 768px) {
+    .impulse-footer__menu-col,
+    .impulse-footer__newsletter-col {
+      width: 100%;
+      padding-right: 0;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+  }
+
+  .impulse-footer__linklist {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .impulse-footer__linklist li {
+    margin-bottom: 12px;
+  }
+
+  .impulse-footer__linklist a {
+    color: #000000;
+    text-decoration: none;
+    font-size: 1.36rem;
+  }
+
+  .impulse-footer__linklist a:hover {
+    text-decoration: underline;
+  }
+
+  .impulse-footer__title {
+    font-family: var(--font-body-family);
+    font-size: 1.2rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin: 0 0 20px;
+    color: #000000;
+    font-weight: 400;
+  }
+
+  .impulse-footer__subtext {
+    font-size: 1.36rem;
+    line-height: 1.6;
+    margin-bottom: 22px;
+    color: #000000;
+  }
+
+  .impulse-footer__subtext p {
+    margin: 0;
+  }
+
+  .impulse-footer__newsletter {
+    position: relative;
+    display: inline-block;
+    max-width: 300px;
+    width: 100%;
+  }
+
+  .impulse-footer__newsletter-input {
+    padding: 10px 45px 10px 0;
+    background-color: transparent;
+    color: #000000;
+    max-width: 300px;
+    width: 100%;
+    border: 0;
+    border-radius: 0;
+    border-bottom: 2px solid #000000;
+    font-family: var(--font-body-family);
+    font-size: 1.36rem;
+    outline: none;
+    box-shadow: none;
+  }
+
+  .impulse-footer__newsletter-input::placeholder {
+    color: #000000;
+    opacity: 1;
+  }
+
+  .impulse-footer__newsletter-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    right: 0;
+    color: #000000;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+  }
+
+  .impulse-footer__newsletter-btn svg {
+    width: 26px;
+    height: 24px;
+    fill: none;
+    stroke: #000000;
+    stroke-width: 1.6px;
+  }
+
+  .impulse-footer__social {
+    list-style: none;
+    padding: 0;
+    margin: 28px 0 0;
+  }
+
+  .impulse-footer__social li {
+    display: inline-block;
+    margin: 0 15px 15px 0;
+  }
+
+  .impulse-footer__social a {
+    display: block;
+    color: #000000;
+  }
+
+  .impulse-footer__social svg {
+    width: 24px;
+    height: 24px;
+    fill: #000000;
+  }
+
+  .impulse-footer__bottom {
+    margin-top: 45px;
+    text-align: center;
+  }
+
+  .impulse-footer__payment-icons {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 14px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .impulse-footer__payment-icons li {
+    display: inline-flex;
+  }
+
+  .impulse-footer__payment-icons svg {
+    width: 38px;
+    height: 24px;
+  }
+
+  .impulse-footer__small-text {
+    font-size: 1.2rem;
+    margin: 0;
+    color: #000000;
+    text-align: center;
+  }
+
+  .impulse-footer__small-text a {
+    color: #000000;
+    text-decoration: none;
+  }
+{%- endstyle -%}
+
+{%- liquid
+  assign footer_logo = settings.brand_image
+  assign footer_menu = 'footer'
+  assign newsletter_title = section.settings.newsletter_heading | default: 'Sign up and save'
+  assign newsletter_subtext = '<p>Subscribe to get special offers, free giveaways, and once-in-a-lifetime deals.</p>'
+
+  for block in section.blocks
+    if block.type == 'image' and block.settings.image != blank
+      assign footer_logo = block.settings.image
+    elsif block.type == 'link_list' and block.settings.menu != blank
+      assign footer_menu = block.settings.menu
+    elsif block.type == 'text'
+      if block.settings.heading != blank
+        assign newsletter_title = block.settings.heading
+      endif
+      if block.settings.subtext != blank
+        assign newsletter_subtext = block.settings.subtext
+      endif
+    endif
+  endfor
+-%}
+
+<footer class="impulse-site-footer">
+  <div class="page-width">
+    <div class="impulse-footer__grid">
+      {%- if footer_logo != blank -%}
+        <div class="impulse-footer__logo-row">
+          <div class="impulse-footer__logo">
+            <a href="{{ routes.root_url }}">
+              {{
+                footer_logo
+                | image_url: height: 230
+                | image_tag:
+                  loading: 'lazy',
+                  alt: footer_logo.alt | default: 'Alexander Marie'
+              }}
+            </a>
+          </div>
+        </div>
+      {%- endif -%}
+
+      <div class="impulse-footer__menu-col">
+        {%- if linklists[footer_menu].links.size > 0 -%}
+          <ul class="impulse-footer__linklist">
+            {%- for link in linklists[footer_menu].links -%}
+              <li>
+                <a href="{{ link.url }}">{{ link.title }}</a>
+              </li>
+            {%- endfor -%}
+            <li>
+              <a href="/pages/shipping-policy#return-policy">Return policy</a>
+            </li>
+          </ul>
+        {%- endif -%}
+      </div>
+
+      <div class="impulse-footer__newsletter-col">
+        {%- if newsletter_title != blank -%}
+          <p class="impulse-footer__title">{{ newsletter_title }}</p>
+        {%- endif -%}
+
+        {%- if newsletter_subtext != blank -%}
+          <div class="impulse-footer__subtext rte">
+            {{ newsletter_subtext }}
+          </div>
+        {%- endif -%}
+
+        {%- form 'customer', id: 'newsletter-footer' -%}
+          <input type="hidden" name="contact[tags]" value="prospect,newsletter">
+          <div class="impulse-footer__newsletter">
+            <input
+              type="email"
+              value="{% if customer %}{{ customer.email }}{% endif %}"
+              placeholder="Enter your email"
+              name="contact[email]"
+              id="Email-footer-{{ section.id }}"
+              class="impulse-footer__newsletter-input"
+              autocorrect="off"
+              autocapitalize="off"
+              required
+            >
+            <button type="submit" class="impulse-footer__newsletter-btn" name="commit" aria-label="Subscribe">
+              <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-email" viewBox="0 0 64 64">
+                <path d="M63 52H1V12h62zM1 12l25.68 24h9.72L63 12M21.82 31.68L1.56 51.16m60.78.78L41.27 31.68"/>
+              </svg>
+            </button>
+          </div>
+          {%- if form.posted_successfully? -%}
+            <p style="margin-top: 8px; font-size: 1.25rem;">{{ 'newsletter.success' | t }}</p>
+          {%- endif -%}
+        {%- endform -%}
+
+        {%- if settings.social_instagram_link != blank or settings.social_tiktok_link != blank -%}
+          <ul class="impulse-footer__social">
+            {%- if settings.social_instagram_link != blank -%}
+              <li>
+                <a target="_blank" rel="noopener" href="{{ settings.social_instagram_link }}" title="Instagram">
+                  <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-instagram" viewBox="0 0 32 32">
+                    <path d="M16 3.094c4.206 0 4.7.019 6.363.094 1.538.069 2.369.325 2.925.544.738.287 1.262.625 1.813 1.175s.894 1.075 1.175 1.813c.212.556.475 1.387.544 2.925.075 1.662.094 2.156.094 6.363s-.019 4.7-.094 6.363c-.069 1.538-.325 2.369-.544 2.925-.288.738-.625 1.262-1.175 1.813s-1.075.894-1.813 1.175c-.556.212-1.387.475-2.925.544-1.663.075-2.156.094-6.363.094s-4.7-.019-6.363-.094c-1.537-.069-2.369-.325-2.925-.544-.737-.288-1.263-.625-1.813-1.175s-.894-1.075-1.175-1.813c-.212-.556-.475-1.387-.544-2.925-.075-1.663-.094-2.156-.094-6.363s.019-4.7.094-6.363c.069-1.537.325-2.369.544-2.925.287-.737.625-1.263 1.175-1.813s1.075-.894 1.813-1.175c.556-.212 1.388-.475 2.925-.544 1.662-.081 2.156-.094 6.363-.094zm0-2.838c-4.275 0-4.813.019-6.494.094-1.675.075-2.819.344-3.819.731-1.037.4-1.913.944-2.788 1.819S1.486 4.656 1.08 5.688c-.387 1-.656 2.144-.731 3.825-.075 1.675-.094 2.213-.094 6.488s.019 4.813.094 6.494c.075 1.675.344 2.819.731 3.825.4 1.038.944 1.913 1.819 2.788s1.756 1.413 2.788 1.819c1 .387 2.144.656 3.825.731s2.213.094 6.494.094 4.813-.019 6.494-.094c1.675-.075 2.819-.344 3.825-.731 1.038-.4 1.913-.944 2.788-1.819s1.413-1.756 1.819-2.788c.387-1 .656-2.144.731-3.825s.094-2.212.094-6.494-.019-4.813-.094-6.494c-.075-1.675-.344-2.819-.731-3.825-.4-1.038-.944-1.913-1.819-2.788s-1.756-1.413-2.788-1.819c-1-.387-2.144-.656-3.825-.731C20.812.275 20.275.256 16 .256z"/>
+                    <path d="M16 7.912a8.088 8.088 0 0 0 0 16.175c4.463 0 8.087-3.625 8.087-8.088s-3.625-8.088-8.088-8.088zm0 13.338a5.25 5.25 0 1 1 0-10.5 5.25 5.25 0 1 1 0 10.5zM26.294 7.594a1.887 1.887 0 1 1-3.774.002 1.887 1.887 0 0 1 3.774-.003z"/>
+                  </svg>
+                </a>
+              </li>
+            {%- endif -%}
+            {%- if settings.social_tiktok_link != blank -%}
+              <li>
+                <a target="_blank" rel="noopener" href="{{ settings.social_tiktok_link }}" title="TikTok">
+                  {{- 'icon-tiktok.svg' | inline_asset_content -}}
+                </a>
+              </li>
+            {%- endif -%}
+          </ul>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <div class="impulse-footer__bottom">
+      {%- if section.settings.payment_enable -%}
+        {%- unless shop.enabled_payment_types == empty -%}
+          <ul class="impulse-footer__payment-icons" role="list">
+            {%- for type in shop.enabled_payment_types -%}
+              <li>
+                {{ type | payment_type_svg_tag }}
+              </li>
+            {%- endfor -%}
+            <li>{{ 'klarna' | payment_type_svg_tag }}</li>
+            <li>{{ 'affirm' | payment_type_svg_tag }}</li>
+            <li>
+              <svg viewBox="0 0 38 24" width="38" height="24" role="img" aria-labelledby="pi-zip">
+                <title id="pi-zip">Zip</title>
+                <rect width="38" height="24" rx="3" fill="#1a0826"/>
+                <rect x="7" y="7" width="5" height="10" transform="skewX(-12)" fill="#aa8fff"/>
+                <text x="14" y="16" fill="#ffffff" font-family="Arial, sans-serif" font-weight="900" font-size="11">zip</text>
+              </svg>
+            </li>
+          </ul>
+        {%- endunless -%}
+      {%- endif -%}
+
+      <p class="impulse-footer__small-text">{{ powered_by_link }}</p>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "t:sections.footer.name",
+  "blocks": [
+    {
+      "type": "@app"
+    },
+    {
+      "type": "link_list",
+      "name": "t:sections.footer.blocks.link_list.name",
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "heading",
+          "default": "t:sections.footer.blocks.link_list.settings.heading.default",
+          "label": "t:sections.footer.blocks.link_list.settings.heading.label"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "default": "footer",
+          "label": "t:sections.footer.blocks.link_list.settings.menu.label"
+        }
+      ]
+    },
+    {
+      "type": "brand_information",
+      "name": "t:sections.footer.blocks.brand_information.name",
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "t:sections.footer.blocks.brand_information.settings.paragraph.content"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_social",
+          "default": true,
+          "label": "t:sections.footer.blocks.brand_information.settings.show_social.label",
+          "info": "t:sections.footer.blocks.brand_information.settings.show_social.info"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "t:sections.footer.blocks.text.name",
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "heading",
+          "default": "t:sections.footer.blocks.text.settings.heading.default",
+          "label": "t:sections.footer.blocks.text.settings.heading.label"
+        },
+        {
+          "type": "richtext",
+          "id": "subtext",
+          "default": "t:sections.footer.blocks.text.settings.subtext.default",
+          "label": "t:sections.footer.blocks.text.settings.subtext.label"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "name": "Image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "range",
+          "id": "image_width",
+          "min": 50,
+          "max": 550,
+          "step": 5,
+          "unit": "px",
+          "label": "Width",
+          "default": 100
+        },
+        {
+          "type": "select",
+          "id": "alignment",
+          "label": "Alignment",
+          "options": [
+            {
+              "value": "",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ],
+          "default": "center"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.footer.settings.header__1.content",
+      "info": "t:sections.footer.settings.header__1.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "newsletter_enable",
+      "default": true,
+      "label": "t:sections.footer.settings.newsletter_enable.label"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "newsletter_heading",
+      "default": "t:sections.footer.settings.newsletter_heading.default",
+      "label": "t:sections.footer.settings.newsletter_heading.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.footer.settings.header__9.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_follow_on_shop",
+      "default": true,
+      "label": "t:sections.footer.settings.enable_follow_on_shop.label",
+      "info": "t:sections.footer.settings.enable_follow_on_shop.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_social",
+      "default": true,
+      "label": "t:sections.footer.settings.show_social.label",
+      "info": "t:sections.footer.settings.show_social.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_country_selector",
+      "default": true,
+      "label": "t:sections.footer.settings.enable_country_selector.label",
+      "info": "t:sections.footer.settings.enable_country_selector.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_language_selector",
+      "default": true,
+      "label": "t:sections.footer.settings.enable_language_selector.label",
+      "info": "t:sections.footer.settings.enable_language_selector.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "payment_enable",
+      "default": true,
+      "label": "t:sections.footer.settings.payment_enable.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_policy",
+      "default": true,
+      "label": "t:sections.footer.settings.show_policy.label",
+      "info": "t:sections.footer.settings.show_policy.info"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.spacing"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.footer.settings.margin_top.label",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 36
+    }
+  ]
+}
+{% endschema %}

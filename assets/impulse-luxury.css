@@ -1,0 +1,328 @@
+/* ==========================================================================
+   Alexander Marie - Impulse Luxury Theme Styling for Dawn
+   ========================================================================== */
+
+/* Full-opacity crisp Gold text on dark schemes */
+body,
+.color-scheme-1,
+.color-scheme-2 {
+  color: rgb(var(--color-foreground));
+}
+
+/* Uppercase Headings like Impulse (type_header_capitalize: true) */
+h1, h2, h3, h4,
+.h0, .h1, .h2, .h3, .h4,
+.card__heading,
+.collection__title h2,
+.collapsible-content__heading,
+.blog__title {
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Top Social Utility Bar (Instagram on top right, matching Impulse toolbar) */
+.utility-bar--bottom-border-social-only {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  background-color: #000000;
+}
+
+.utility-bar--bottom-border-social-only .utility-bar__grid {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  min-height: 36px;
+  padding-top: 2px;
+  padding-bottom: 2px;
+}
+
+.utility-bar--bottom-border-social-only .list-social {
+  justify-content: flex-end;
+  margin-left: auto;
+}
+
+.utility-bar--bottom-border-social-only .list-social__link {
+  color: #ffd700;
+  padding: 0.6rem;
+}
+
+/* Header Navigation & Icons (Matching Impulse Center-Left Header) */
+.header-wrapper {
+  background-color: #000000;
+  border-bottom: none;
+}
+
+.header.page-width {
+  max-width: 145rem;
+}
+
+.header__inline-menu .list-menu--inline {
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+
+.header__menu-item {
+  text-transform: uppercase;
+  font-size: 1.3rem;
+  letter-spacing: 0.2rem;
+  color: #ffd700 !important;
+  padding: 1rem 1.2rem;
+  white-space: nowrap;
+}
+
+.header__menu-item:hover span {
+  text-decoration: underline;
+  text-underline-offset: 0.4rem;
+}
+
+.header__active-menu-item {
+  text-decoration: none !important;
+}
+
+.header__icon,
+.header__icon .svg-wrapper,
+.header__icon svg {
+  color: #ffd700 !important;
+}
+
+/* Red Announcement Bar below Header */
+.utility-bar.color-scheme-5 {
+  background-color: #c20000;
+  color: #ffffff;
+  border-bottom: none;
+}
+
+.utility-bar.color-scheme-5 .announcement-bar__message {
+  font-size: 1.35rem;
+  letter-spacing: 0.08rem;
+  color: #ffffff;
+  padding: 0.9rem 0;
+}
+
+.announcement-bar__strong {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.16rem;
+  margin-right: 0.6rem;
+}
+
+.announcement-bar__sub {
+  font-weight: 400;
+  letter-spacing: 0.04rem;
+}
+
+.utility-bar.color-scheme-5 .slider-button {
+  color: #ffffff;
+}
+
+/* Rich Text About Us Section */
+.rich-text__blocks {
+  max-width: 78rem;
+}
+
+.rich-text__text.rte {
+  font-size: 1.75rem;
+  line-height: 1.65;
+  color: #ffd700;
+}
+
+.rich-text__text.rte a {
+  color: #ffd700;
+  text-decoration: underline;
+}
+
+/* Product Grid Cards */
+.product-grid .card-wrapper .card__inner.ratio {
+  --ratio-percent: 120% !important;
+  background-color: #f6f5f1 !important;
+}
+
+.product-grid .card-wrapper .card__media .media img {
+  object-fit: contain !important;
+  background-color: #f6f5f1;
+}
+
+.card__information {
+  text-align: center;
+}
+
+.card__heading {
+  font-size: 1.45rem;
+  letter-spacing: 0.14rem;
+  color: #ffd700;
+}
+
+.card__heading a {
+  color: #ffd700;
+  text-decoration: none;
+}
+
+.card-information {
+  text-align: center;
+}
+
+.card-information .price {
+  color: #ffd700;
+  font-size: 1.5rem;
+  justify-content: center;
+}
+
+/* Featured Product & Main Product Section (Impulse Vertical Thumbnails Beside Main Image) */
+.featured-product .product__title,
+.featured-product .product__title h1,
+.featured-product .product__title h2,
+.product__info-container .product__title,
+.product__info-container .product__title h1,
+.product__info-container .product__title h2 {
+  color: #ffd700;
+  text-transform: uppercase;
+  font-size: 2.8rem !important;
+  line-height: 1.22 !important;
+  margin-top: 0 !important;
+  padding-top: 0.4rem;
+}
+
+.product__info-container .price {
+  color: #ffd700;
+}
+
+@media screen and (min-width: 750px) {
+  .product--thumbnail media-gallery {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: flex-start !important;
+    gap: 1.4rem !important;
+  }
+
+  .product--thumbnail media-gallery > slider-component:first-of-type {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+  }
+
+  .product--thumbnail media-gallery > .thumbnail-slider {
+    flex: 0 0 7.2rem !important;
+    width: 7.2rem !important;
+    margin: 0 !important;
+    display: block !important;
+  }
+
+  .product--thumbnail .thumbnail-list {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 1rem !important;
+    grid-template-columns: 1fr !important;
+    padding: 0 !important;
+  }
+
+  .product--thumbnail .thumbnail-list__item {
+    width: 100% !important;
+  }
+
+  .product--thumbnail .thumbnail-slider .slider-button {
+    display: none !important;
+  }
+}
+
+.thumbnail[aria-current="true"] {
+  box-shadow: 0 0 0 0.2rem #ffd700 !important;
+  border-color: #ffd700 !important;
+}
+
+.product-form__submit {
+  transform: skewX(-12deg);
+  border: 1px solid #ffd700 !important;
+}
+
+/* Image with Text Section */
+.image-with-text__heading {
+  color: #ffd700;
+  text-transform: uppercase;
+}
+
+.image-with-text__text {
+  color: #ffd700;
+}
+
+/* Collapsible Content (FAQ) */
+.collapsible-content summary:hover {
+  background: rgba(255, 215, 0, 0.06);
+}
+
+.collapsible-content .accordion__title {
+  color: #ffd700;
+  font-size: 1.6rem;
+  letter-spacing: 0.05rem;
+}
+
+.collapsible-content .accordion__content {
+  color: #ffd700;
+}
+
+/* Slideshow Secondary Story Banner */
+.slideshow__text.banner__box {
+  max-width: 112rem !important;
+  width: 90%;
+}
+
+.slideshow__text .banner__text,
+.slideshow__text .banner__text p,
+.slideshow__text .slideshow__subheading,
+.slideshow__text .banner__heading {
+  color: #ffffff !important;
+  font-size: 1.95rem;
+  line-height: 1.55;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+}
+
+.slideshow__text .banner__buttons .button {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  border: none !important;
+  font-weight: 700;
+  padding: 1.1rem 2.8rem;
+  min-height: 4.4rem;
+  transform: skewX(-12deg);
+  box-shadow: none !important;
+}
+
+.slideshow__text .banner__buttons .button::before,
+.slideshow__text .banner__buttons .button::after {
+  display: none !important;
+}
+
+/* Centered Section Headers */
+.collection__title.title-wrapper,
+.blog .title-wrapper-with-link {
+  text-align: center;
+  justify-content: center;
+}
+
+/* Buttons */
+.button,
+.shopify-challenge__button,
+.customer button {
+  text-transform: uppercase;
+  letter-spacing: 0.2rem;
+  font-size: 1.3rem;
+}
+
+/* Cart Checkout Button - Yellow Background */
+#checkout,
+.cart__checkout-button,
+#cart-notification-form .button {
+  background-color: #ffd700 !important;
+  color: #000000 !important;
+  border-color: #ffd700 !important;
+  font-weight: 700 !important;
+  box-shadow: none !important;
+}
+
+#checkout::before,
+#checkout::after,
+.cart__checkout-button::before,
+.cart__checkout-button::after {
+  box-shadow: none !important;
+  border-color: #ffd700 !important;
+}
+
+
